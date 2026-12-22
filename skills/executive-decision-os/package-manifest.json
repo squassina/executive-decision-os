@@ -1,0 +1,63 @@
+{
+  "skill_name": "executive-decision-os",
+  "skill_version": "6.7.1",
+  "specification_baseline": "6.7.0",
+  "files": {
+    "CHANGELOG.md": {
+      "sha256": "3fdd247b345a67bd5d3a1a6827a2429ba876ec82e2750bf02d1803c105e5d4df",
+      "bytes": 1360
+    },
+    "README.md": {
+      "sha256": "49148c3e71206c49143f0950c6cbcd1e9101d2ac4e4f91733344649862bab382",
+      "bytes": 2233
+    },
+    "SKILL.md": {
+      "sha256": "dd1f8394fc131d490caf5f8b5a986e854838d3b8a458fcdb9b749b563b707cc7",
+      "bytes": 17505
+    },
+    "assets/decision-contracts.schema.json": {
+      "sha256": "850cb0b5132051272091a5c9ba9c8f7939bc1b7ec7d4387a2a8edaddfca93dac",
+      "bytes": 21549
+    },
+    "references/advisor-roles.md": {
+      "sha256": "53dfcfdc7beebf3f31e809fa29f169b82eca358980fb1b4060454b8317f871b3",
+      "bytes": 8610
+    },
+    "references/company-context-and-templates.md": {
+      "sha256": "94fb52c8f4f0c23a5d7a1b1969d30ce8f2b5ee11e5826c5b7b15c05634971337",
+      "bytes": 8190
+    },
+    "references/decision-methodology.md": {
+      "sha256": "b2fd4ac0e51cba4b66e2683c8a3d720aab33dd2366580dc61837b6555144cb30",
+      "bytes": 9092
+    },
+    "references/enforcement-boundaries.md": {
+      "sha256": "ef65ff98deb71a75fb70d892e44736dea2fb23ef20bc2a6ae6c81e71c074e307",
+      "bytes": 9200
+    },
+    "references/financial-framework.md": {
+      "sha256": "22abc7bf714b7a77bdf7540dcd12524aa6f02e11095eadc830cbbee8dc2a582c",
+      "bytes": 6276
+    },
+    "references/governance.md": {
+      "sha256": "dad199a0eb96f8038517cee15f001479fc0aa3a2ff83f349f882b81dd9c7fa54",
+      "bytes": 7359
+    },
+    "references/quality-assurance.md": {
+      "sha256": "c4f10353c462e1f679118d5f96a46d1e91897b7aafcf1941f43b8e3926a120a4",
+      "bytes": 8127
+    },
+    "references/schemas-and-invariants.md": {
+      "sha256": "17d5eea3345244b25f06966ded040b2416889e4dd6175bf214930b8ea968c39b",
+      "bytes": 4106
+    },
+    "references/single-advisor-mode.md": {
+      "sha256": "e11ed5e48d3428f9fc139df4214c2cf9d43f56754a0d2f997f9c0fd55ef3a927",
+      "bytes": 2885
+    },
+    "references/threshold-registry.md": {
+      "sha256": "0cdb8bbc7b416134fa05ec25cb0937e7600cbc29c4be212c8497c3779beef512",
+      "bytes": 7484
+    }
+  }
+}
