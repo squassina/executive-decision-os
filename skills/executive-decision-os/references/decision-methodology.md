@@ -36,6 +36,8 @@ Use ranges and scenarios when evidence does not support point estimates. Do not 
 | **Early traction / 6–12 months** | Reversible tests `<5%` cash and `<10%` Net Real Capacity | Exposure `5% to <10%` cash or 1–6 month commitment | Exposure `>=10%` cash, single-client concentration `>30%` without mitigation, or Tier 1/JPA bypass |
 | **Scale / >12 months** | Reversible experiments `<10%` cash and `<15%` capacity | Cross-functional SLA or margin impact `>=5%` | Structural/existential exposure, regulatory breach, or unhedged critical-vendor lock-in |
 
+If a case fits no column, use "Requires mitigation plan", say that the table does not cover it, and leave acceptance to the human.
+
 These are management guardrails, not additional system thresholds. The central Threshold Registry controls routing. Human Authority owns acceptance/rejection.
 
 ## 4. Counter-Agent methodology
@@ -59,7 +61,7 @@ Example:
 
 ## 5. Inter-agent arbitration
 
-When Phase 2 does not resolve a material disagreement:
+When the Counter-Agent step does not resolve a material disagreement:
 
 1. **Technical feasibility/security:** CTO defines the technical floor and non-negotiable security constraints.
 2. **Solvency/liquidity:** CFO defines the financial ceiling and funding constraints.

@@ -46,7 +46,7 @@ JSON Schema alone is insufficient for these checks. Trusted Enforcement must enf
 3. JPA `signer_id` values must be unique even if the rest of two signer objects differ. JSON Schema `uniqueItems` on whole objects does not guarantee uniqueness of one selected property.
 4. A resolved (not `Pending`) Tier 1 decision must have a valid JPA record and verified crypto/quorum. Non-Tier 1 JPA record must be null/absent per schema contract.
 5. `hitl_status == Pending` if and only if `chosen_option` is null; its `status` is `Not_Started`, and it never authorizes execution. `hitl_status == Hold_Timeout` implies `chosen_option == HOLD`.
-6. `hitl_status == Rejected` implies `chosen_option == REJECTED`.
+6. `hitl_status == Rejected` if and only if `chosen_option == REJECTED`. `Approved` with `HOLD` means the human chose to wait; it authorizes no execution.
 7. `execution_state == COMPLETED` requires `ponr_crossed == true` and a non-empty external confirmation reference.
 8. Compensation lifecycle states (`COMPENSATION_REQUIRED`, `COMPENSATING`, `REVERTED`, `COMPENSATION_FAILED`) require `ponr_crossed == true`.
 9. Cross-field tenant/run/decision identifiers must match across all artifacts.

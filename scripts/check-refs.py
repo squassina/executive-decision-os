@@ -2,10 +2,8 @@
 """Check that every file, section, role and threshold the skills mention exists.
 
 Run before every release: python3 scripts/check-refs.py
-After editing the core skill: python3 scripts/check-refs.py --update-manifest
 Exits 1 and lists every problem.
 """
-import hashlib
 import json
 import pathlib
 import re
@@ -14,7 +12,6 @@ import sys
 PLUGIN = pathlib.Path(__file__).resolve().parent.parent
 SKILLS = PLUGIN / "skills"
 CORE = SKILLS / "executive-decision-os"
-MANIFEST = CORE / "package-manifest.json"
 PREFIX = "${CLAUDE_PLUGIN_ROOT}/skills/executive-decision-os/"
 REGISTRIES = [CORE / "references/threshold-registry.md", CORE / "references/backend/backend-thresholds.md"]
 
@@ -51,6 +48,8 @@ def check_file(source):
             matches.append(m)
         for m in BARE_RE.finditer(line):
             errors.append(f"{where}: write {m.group(1)} as a path from the skill folder")
+        # A section number with no path before it refers to this file.
+        check_sections(where, source, line[:matches[0].start()] if matches else line)
         for i, m in enumerate(matches):
             ref = m.group(1)
             if persona and not ref.startswith(PREFIX):
@@ -80,28 +79,11 @@ def check_persona(skill):
 
 def check_release():
     version = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())["version"]
-    manifest = json.loads(MANIFEST.read_text())
     if f"\n  version: {version}\n" not in (CORE / "SKILL.md").read_text():
         errors.append(f"SKILL.md: metadata.version is not {version}")
-    if manifest["skill_version"] != version:
-        errors.append(f"package-manifest.json: skill_version is not {version}")
     if f"\n## {version} " not in (CORE / "CHANGELOG.md").read_text():
         errors.append(f"CHANGELOG.md: no entry for {version}")
-    if manifest["files"] != hash_files():
-        errors.append("package-manifest.json: out of date, run with --update-manifest")
 
-
-def hash_files():
-    files = sorted(p for p in CORE.rglob("*") if p.is_file() and p != MANIFEST)
-    return {str(p.relative_to(CORE)): {"sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
-                                       "bytes": p.stat().st_size} for p in files}
-
-
-if "--update-manifest" in sys.argv:
-    data = json.loads(MANIFEST.read_text())
-    data["skill_version"] = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())["version"]
-    data["files"] = hash_files()
-    MANIFEST.write_text(json.dumps(data, indent=2) + "\n")
 
 personas = sorted(p for p in SKILLS.glob("*/SKILL.md") if p.parent != CORE)
 for persona in personas:
@@ -115,4 +97,4 @@ check_release()
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {len(personas)} personas, {len(references)} references, version and manifest match.")
+print(f"OK: {len(personas)} personas, {len(references)} references, version matches.")

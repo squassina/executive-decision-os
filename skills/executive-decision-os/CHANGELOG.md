@@ -14,7 +14,11 @@ Changed:
 - The slash command runs a blind council with one subagent per role. When the skill loads on its own, it runs a labeled sequential council.
 - Shared rules moved to `operating-rules.md`; each advisor has its own file in `references/roles/`; backend material moved to `references/backend/`. Threshold values are unchanged.
 - Answers lead with the recommendation and the decision required.
-- Company context and decision records can be saved locally with the user's approval.
+- Company context and decision records can be saved locally with the user's approval. Records hold the full reasoning, so a later review can score them.
+- `Approved` can no longer be combined with `REJECTED`.
+- CAC payback must meet both the 12-month target and TH-06. Cash exposure is defined as all cash committed until the earliest exit.
+- Stale context no longer halts a session that has no backend. Risks outside the risk-appetite table default to a mitigation plan.
+- Removed `package-manifest.json`; git tracks file integrity.
 - "Conselheiro" is now "Advisor". The Board Mentor is called independent only when that is verified.
 
 Added:

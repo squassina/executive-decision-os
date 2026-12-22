@@ -20,10 +20,10 @@ Include the figures you have: cash, net burn, revenue, margin and team capacity.
 ## Develop
 
 ```bash
-python3 scripts/check-refs.py --update-manifest   # after editing the main skill
-python3 scripts/test-schema.py                    # needs the jsonschema package
+python3 scripts/check-refs.py
+uv run --with jsonschema python3 scripts/test-schema.py
 claude plugin validate .
-claude plugin eval . --runs 2                     # billed model runs
+claude plugin eval . --runs 2 --scaffold --allow-tools Write   # billed model runs
 ```
 
 ## License

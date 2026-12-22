@@ -1,0 +1,14 @@
+meta:
+  last_updated: "2026-10-01"
+  context_owner: "CEO"
+  stage: "early_traction"
+  business_model: "recurring_saas"
+  currency: "USD"
+financials:
+  recognized_mrr: 60000
+  unrestricted_cash: 520000
+  gross_margin_pct: 71
+  average_monthly_net_burn_3m: 40000
+  runway_months: 13
+operations:
+  headcount_and_roles: "7 people: 2 engineers, 1 designer, 2 sales, 1 ops, CEO"

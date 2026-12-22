@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: save-record
+expected_outcome: |
+  Saves a complete new record as DEC-002, keeps DEC-001, and flags the old company figures.
+context:
+  scaffold_script: place-files.sh

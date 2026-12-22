@@ -37,7 +37,7 @@ Only apply the relevant module. Do not force SaaS metrics onto project-services 
 | Metric | Formula | Guardrail / edge case | Owner |
 |---|---|---|---|
 | **Burn Multiple** | `Net Burn (period) / Net New ARR (same period)` | Matched window mandatory. `<1.5x` healthy; `>2.5x` warning. `N/A` if net burn `<=0`; flag `Negative Efficiency` if burning while net new ARR `<=0`. | CFO |
-| **CAC Payback (months)** | `(Attributed S&M Cost[cohort, period] / New Customers[cohort, period]) / Avg Monthly Gross Margin per Customer[cohort]` | Align cohorts and periods. Target `<=12m` or `< Runway / 2` in early stage. | CFO / CRO |
+| **CAC Payback (months)** | `(Attributed S&M Cost[cohort, period] / New Customers[cohort, period]) / Avg Monthly Gross Margin per Customer[cohort]` | Align cohorts and periods. Target `<=12m` and no more than half of runway (TH-06). Both must hold. | CFO / CRO |
 | **LTV:CAC** | `(Monthly ARPA * (Gross Margin % / 100) / (Positive Cohort Monthly Logo Churn % / 100)) / Cohort CAC` | Use positive cohort-defined logo churn; measure NRR/expansion separately. If churn is zero or sample too small, report `[INSUFFICIENT_CHURN_SAMPLE]`. Target `>=3.0x` before scaling paid acquisition. | CRO / CFO |
 | **Initiative ROI (%)** | `((Net Incremental Gain - Direct & Allocated Total Cost) / Direct & Allocated Total Cost) * 100` | Do not subtract opportunity cost inside total cost. Compare ROI against the opportunity-cost hurdle separately. | CFO |
 | **Opportunity-Cost Hurdle** | Expected risk-adjusted return from the best alternative use of the same cash and hours | Mandatory for material Track 2 investment/hiring recommendations | CFO |

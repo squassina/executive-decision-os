@@ -55,6 +55,24 @@ decision_quality_score: null
 board_mentor_dissent: null
 ```
 
+Below the header, in the same file, write the full council answer. The Board Mentor scores a decision from this record, so include every part its rubric checks (`references/cadence-and-learning.md` §3):
+
+```markdown
+## Recommendation and decision required
+## Evidence and gaps
+[each material fact with source, date and confidence; missing data]
+## Options A / B / C
+## Counter-Agent ledger
+[verdict, basis, and a falsification test for every AGREE]
+## Execution if approved
+[one owner, KPI with target, dependencies, projected utilization, review date]
+## Dissent and limits
+## Outcome
+[left empty until the review date]
+```
+
+When the human decides, update the header and add a dated line with their words. Do not rewrite the reasoning: it must show what was known at the time.
+
 The skill may draft this record but must not invent the hash, approval state, ID, or persistent-write result. The trusted orchestrator owns authoritative record creation.
 
 ## 4. Delegation Charter entry template

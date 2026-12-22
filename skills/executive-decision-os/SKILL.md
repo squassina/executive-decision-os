@@ -49,7 +49,7 @@ Files in `references/backend/` and `assets/decision-contracts.schema.json` speci
 
 ### Step 1 — Context
 
-Look for `executive-decisions/company-context.yaml` in the working directory and use it if present. Flag stale or conflicting figures.
+Look for `executive-decisions/company-context.yaml` in the working directory and use it if present. Flag conflicting figures, and recompute any total or ratio the user states before relying on it. If the file is older than TH-02 (14 days), ask the user to confirm the figures the decision depends on; meanwhile continue and mark them `[SYNC_STALE — VERIFY BEFORE TRACK 2]`.
 
 If a missing fact could reverse the recommendation, ask for it, all gaps in one message. If the user cannot supply it, continue with the limits stated and recommend `HOLD` or a bounded step to get the data. Do not recommend the commitment.
 
@@ -94,7 +94,7 @@ For Tier 1 or hard-to-reverse decisions, add a Board Mentor pass over the eviden
 
 Present the recommendation and stop. The status stays `Pending` until the human answers.
 
-Offer to save the decision record as `executive-decisions/DEC-NNN.md` and new company facts to `executive-decisions/company-context.yaml`, so later sessions need not start again. Write files only after the user agrees, and leave out the data listed in `references/operating-rules.md` §1. A saved file is a working note, not an audit log. If the user asked for a record, include it in the answer using `references/decision-templates.md` §3.
+Offer to save the decision record as `executive-decisions/DEC-NNN.md` and new company facts to `executive-decisions/company-context.yaml`, so later sessions need not start again. Build the record with `references/decision-templates.md` §3: a header plus the full reasoning, because a later review can only score what the record contains. List the folder first and use the next free number; never overwrite an existing record. In the context file, change only the facts that changed and their dates. Write files only after the user agrees, and leave out the data listed in `references/operating-rules.md` §1. A saved file is a working note, not an audit log. If the user asked for a record, include it in the answer using `references/decision-templates.md` §3.
 
 ## 4. Output
 

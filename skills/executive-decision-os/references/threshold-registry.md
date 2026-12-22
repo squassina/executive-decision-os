@@ -4,6 +4,8 @@
 
 All `%` and `_pct` values are stored as **percentage points**: `5` means `5%`; `0.05` is not the canonical representation. Percentage-point calculations must be consistent end-to-end. Months, days, hours, tokens, and ratios use their stated units.
 
+**Cash exposure** (`cash_exposure_pct`, TH-03A and TH-11A) is all cash committed until the earliest possible exit, including upfront payments and exit fees, divided by unrestricted cash. Do not subtract expected revenue. Example: $10k a month for 12 months with no early exit, against $900k of cash, is 13.3%, not 1.1%.
+
 Thresholds select analytical rigor and enforce operating guardrails. They do not themselves authorize or prohibit a human decision. Human Authority retains approval/rejection. The Trusted Enforcement Layer must evaluate these values deterministically; an LLM may only provide a provisional analysis when no router exists.
 
 ## 2. Canonical registry
@@ -38,7 +40,7 @@ The Trusted Enforcement Layer must apply this order. Do not route by LLM discret
 ### Step 1 — Context integrity
 
 - Check that every metric required to evaluate this decision's route is present and fresh.
-- Staleness beyond TH-02 or matched-basis divergence beyond TH-01 -> `QUARANTINED_HALT` pending reconciliation.
+- Staleness beyond TH-02 or matched-basis divergence beyond TH-01 -> `QUARANTINED_HALT` pending reconciliation. This halt belongs to a trusted router. Without one, ask the user to confirm or reconcile the figures and continue, marking them `[SYNC_STALE — VERIFY BEFORE TRACK 2]` or as conflicting until they do.
 - Missing required trigger metrics -> no autonomous Track 1 eligibility; return a fail-closed status requiring context completion / human review. Do not label a technically valid quarantine unless the trusted router uses that state for missing metrics.
 - Never substitute invented values or assume stale values remain valid.
 

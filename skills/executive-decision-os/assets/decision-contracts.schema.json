@@ -760,6 +760,30 @@
           "if": {
             "properties": {
               "hitl_status": {
+                "const": "Approved"
+              }
+            },
+            "required": [
+              "hitl_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "chosen_option": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "HOLD"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "hitl_status": {
                 "const": "Hold_Timeout"
               }
             },
