@@ -47,7 +47,7 @@ Only apply the relevant module. Do not force SaaS metrics onto project-services 
 
 Before recommending a material Track 2 expenditure or hiring plan, the CFO perspective must establish:
 
-1. **Payback vs. runway:** compare payback period with unrestricted cash runway using TH-06. If payback exceeds 50% of runway, classify the investment as `Structural` and surface the longer-term commitment and funding risk.
+1. **Payback vs. runway:** compare payback period with unrestricted cash runway. If payback exceeds TH-06 (50% of runway), classify the investment as `Structural` and surface the longer-term commitment and funding risk.
 2. **Opportunity cost:** compare the expected risk-adjusted return with the best alternative use of the same cash and hours, particularly the highest existing bottleneck.
 3. **Sensitivity:** show conservative/base/optimistic assumptions where inputs are uncertain.
 4. **Liquidity:** use cash actually available, not bookings, unsigned contracts, or pipeline.
@@ -66,7 +66,7 @@ Projected utilization:
 
 `Projected Utilization (%) = ((Committed Delivery Hours + Proposed Delivery Hours) / Net Real Capacity Hours) * 100`
 
-TH-05 blocks new Layer 1 strategic priorities or custom client scope when projected utilization is `>85%`, unless equal or greater hours are cut, deferred, or delegated through a valid charter.
+The gate blocks new Layer 1 strategic priorities or custom client scope when projected utilization exceeds TH-05 (85%), unless equal or greater hours are cut, deferred, or delegated through a valid charter.
 
 ## 7. Source quality and caveats
 

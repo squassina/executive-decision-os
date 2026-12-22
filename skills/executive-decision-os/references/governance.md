@@ -38,7 +38,7 @@ Explicit, logged approval is required before:
 - Delegation Charter creation, modification, renewal, and revocation.
 - Accepting residual critical risk or legal-hold decisions where reserved to the human/company.
 
-Silence, timeout, ambiguous consent, missing signatures, unavailable logs, or model-generated statements never count as approval. Timeout maps to `HOLD_TIMEOUT` and `HOLD`.
+Silence, timeout, ambiguous consent, missing signatures, unavailable logs, or model-generated statements never count as approval. Timeout maps to `hitl_status: Hold_Timeout` and `chosen_option: HOLD`.
 
 ## 4. Delegation Charter for Track 1
 

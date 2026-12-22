@@ -6,7 +6,7 @@ Fictional company. Shows the expected order, depth and tone; do not reuse its nu
 
 ---
 
-**Recommendation: do not sign as offered. Propose Option B, a 3-month first phase at 120 hours a month for $66k.** The full project puts the team at 96% utilization, above the 85% gate, and an ordinary overrun would erase much of the margin.
+**Recommendation: do not sign as offered. Propose Option B, a 3-month first phase at 120 hours a month for $66k.** The full project puts the team at 96% utilization, above the gate (TH-05: 85%), and an ordinary overrun would erase much of the margin.
 
 **Your decision:** approve B, choose A or C, or hold. Status: `Pending`. Contract terms: `[REQUIRES LICENSED LEGAL OR TAX COUNSEL IN APPLICABLE JURISDICTION BEFORE EXECUTION]`.
 

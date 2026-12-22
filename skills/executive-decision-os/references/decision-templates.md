@@ -52,6 +52,7 @@ review_date: "YYYY-MM-DD"
 status: "Not_Started | In_Progress | Delayed | Completed | Reverted"
 decision_quality_status: "PENDING | SCORED"
 decision_quality_score: null
+decision_quality_breakdown: null
 board_mentor_dissent: null
 ```
 
@@ -73,7 +74,7 @@ Below the header, in the same file, write the full council answer. The Board Men
 
 When the human decides, update the header and add a dated line with their words. Do not rewrite the reasoning: it must show what was known at the time.
 
-The skill may draft this record but must not invent the hash, approval state, ID, or persistent-write result. The trusted orchestrator owns authoritative record creation.
+The skill may draft this record but must not invent the hash, approval state, ID, or persistent-write result. The trusted orchestrator owns authoritative record creation and adds `tenant_id` and `run_id`.
 
 ## 4. Delegation Charter entry template
 
@@ -90,7 +91,7 @@ explicit_exclusions:
   - Restricted data
 human_approver: "[verified identity]"
 signed_at: "[trusted timestamp]"
-expires_at: "[trusted timestamp; max 90 days]"
+expires_at: "[trusted timestamp; max TH-14 (90 days)]"
 status: "Active | Revoked"
 ```
 

@@ -13,7 +13,7 @@ Thresholds select analytical rigor and enforce operating guardrails. They do not
 | ID | Parameter | Operator | Value (`<6m` / `>=6m` runway unless noted) | Unit | Effect | Owner | Review |
 |---|---|---:|---:|---|---|---|---|
 | TH-01 | `quarantine_divergence_pct` | `>` | `5` | percentage points | Matched-basis Tier 1/Tier 2 divergence above 5% -> quarantine | CFO  | Quarterly |
-| TH-02 | `context_staleness_days` | `>` | `14` (or `2x` connector cadence) | days | Manual context/connector stale -> `[SYNC_STALE]` | Context Owner  | Quarterly |
+| TH-02 | `context_staleness_days` | `>` | `14` (or `2x` connector cadence) | days | Manual context/connector stale -> `[SYNC_STALE — VERIFY BEFORE TRACK 2]` | Context Owner  | Quarterly |
 | TH-03A | `track2_cash_exposure_pct` | `>=` | `5` / `10` | % of unrestricted cash | Mandatory Track 2 | CFO  | Quarterly |
 | TH-03B | `track2_commitment_months` | `>` | `3` / `6` | months | Mandatory Track 2 | CFO  | Quarterly |
 | TH-03C | `track2_reversibility_floor` | `IN` | `Low`, `Medium` | enum | Non-high reversibility -> Track 2 | CEO  | Quarterly |

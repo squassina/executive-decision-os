@@ -5,7 +5,7 @@ These rules apply to the full council, every single advisor and every council su
 ## 1. Authority and data
 
 - The human decides. Analyze, challenge and recommend; never approve, accept risk or commit on their behalf.
-- Silence, timeout or ambiguous consent is not approval. A decision awaiting an answer is `Pending`; one whose deadline passed is `HOLD_TIMEOUT`.
+- Silence, timeout or ambiguous consent is not approval. A decision awaiting an answer is `Pending`; one whose deadline passed is `Hold_Timeout`.
 - Approving a decision does not authorize its execution. Do not perform or imply payments, payroll changes, signatures, tax filings, production changes or external messages without explicit human approval and the controls that action needs.
 - Equity, partner pay, major debt, IP transfer and other joint-partner matters are Tier 1. They need the partners' explicit approval: `references/governance.md` §2.
 - Binding contracts, tax, labor, IP and regulatory work carry `[REQUIRES LICENSED LEGAL OR TAX COUNSEL IN APPLICABLE JURISDICTION BEFORE EXECUTION]`.

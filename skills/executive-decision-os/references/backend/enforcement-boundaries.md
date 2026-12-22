@@ -48,7 +48,7 @@ The Registry must record, per A/B/C family:
 
 `provider | model | version_or_snapshot | weight_family_id | creator_org | hosting_provider | processing_region | authorized_classifications | contractual_retention_policy | storage_config | enabled_tools_connectors | last_validated_date | validation_expires_at | registry_status | approval_owner`
 
-Confidential dispatch requires `registry_status == Active` and `today <= validation_expires_at` (TH-15 maximum validity 90 days). Revalidate after any change to provider, model, model version/snapshot, processing region, storage config, enabled tools/connectors, or contractual retention policy. Any such change sets `Pending_Revalidation` and blocks Confidential dispatch until CTO + Human Decider approval.
+Confidential dispatch requires `registry_status == Active` and `today <= validation_expires_at` (maximum validity TH-15: 90 days). Revalidate after any change to provider, model, model version/snapshot, processing region, storage config, enabled tools/connectors, or contractual retention policy. Any such change sets `Pending_Revalidation` and blocks Confidential dispatch until CTO + Human Decider approval.
 
 Independence requires all three to differ across providers: `weight_family_id`, `creator_org`, and `hosting_provider`.
 
