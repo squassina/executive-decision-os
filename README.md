@@ -19,12 +19,7 @@ Include the figures you have: cash, net burn, revenue, margin and team capacity.
 
 ## Develop
 
-```bash
-python3 scripts/check-refs.py
-uv run --with jsonschema python3 scripts/test-schema.py
-claude plugin validate .
-claude plugin eval . --runs 2 --scaffold --allow-tools Write   # billed model runs
-```
+CI checks (`scripts/check-refs.py`, `scripts/test-schema.py`, `claude plugin validate .`) run on push and PR — see [`.github/workflows/check.yml`](.github/workflows/check.yml). `claude plugin eval . --runs 2 --scaffold --allow-tools Write` runs evals on demand (billed model runs).
 
 ## License
 
