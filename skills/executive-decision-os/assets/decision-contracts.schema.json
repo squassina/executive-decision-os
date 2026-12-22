@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agents.exec-os/v6.7.0/contracts.json",
-  "title": "ExecutiveDecisionOSContracts_v6_7_0",
+  "$id": "https://agents.exec-os/v7.0.0/contracts.json",
+  "title": "ExecutiveDecisionOSContracts_v7_0_0",
   "type": "object",
   "oneOf": [
     {
@@ -314,7 +314,8 @@
           "type": "string",
           "enum": [
             "AGREE",
-            "DISAGREE"
+            "DISAGREE",
+            "INSUFFICIENT_EVIDENCE"
           ]
         },
         "basis": {
@@ -324,7 +325,8 @@
             "Fragile_Assumption",
             "Correlated_Risk",
             "Cheaper_Reversible_Test",
-            "Logic_Holds"
+            "Logic_Holds",
+            "Missing_Evidence"
           ]
         },
         "evidence_ref": {
@@ -364,6 +366,11 @@
               "falsification_test": {
                 "type": "string",
                 "minLength": 10
+              },
+              "basis": {
+                "not": {
+                  "const": "Missing_Evidence"
+                }
               }
             }
           }
@@ -387,6 +394,25 @@
                   "Correlated_Risk",
                   "Cheaper_Reversible_Test"
                 ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "const": "INSUFFICIENT_EVIDENCE"
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "const": "Missing_Evidence"
               }
             }
           }
@@ -451,19 +477,24 @@
         "hitl_status": {
           "type": "string",
           "enum": [
+            "Pending",
             "Approved",
             "Rejected",
             "Hold_Timeout"
           ]
         },
         "chosen_option": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "enum": [
             "A",
             "B",
             "C",
             "HOLD",
-            "REJECTED"
+            "REJECTED",
+            null
           ]
         },
         "chosen_option_summary": {
@@ -667,12 +698,24 @@
             ]
           },
           "then": {
-            "required": [
-              "jpa_record"
-            ],
-            "properties": {
-              "jpa_record": {
-                "type": "object"
+            "if": {
+              "properties": {
+                "hitl_status": {
+                  "const": "Pending"
+                }
+              },
+              "required": [
+                "hitl_status"
+              ]
+            },
+            "else": {
+              "required": [
+                "jpa_record"
+              ],
+              "properties": {
+                "jpa_record": {
+                  "type": "object"
+                }
               }
             }
           },
@@ -680,6 +723,35 @@
             "properties": {
               "jpa_record": {
                 "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "hitl_status": {
+                "const": "Pending"
+              }
+            },
+            "required": [
+              "hitl_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "chosen_option": {
+                "type": "null"
+              },
+              "status": {
+                "const": "Not_Started"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "chosen_option": {
+                "type": "string"
               }
             }
           }

@@ -1,213 +1,114 @@
 ---
 name: executive-decision-os
 description: >-
-  Executive Decision Intelligence operating system for founders and C-Level leaders
-  (CEO, CTO, CSO, CFO, COO, CRO, CPO, CLO). Use for strategic, financial,
-  commercial, operational, product, technology, people, or governance decisions
-  that require evidence traceability, cross-functional trade-offs, risk and
-  capacity analysis, Counter-Agent stress testing, and explicit human authority.
-  Do not invoke the full council for routine wording edits or purely informational
-  requests with no material commitment, risk, or cross-functional dependency.
-version: 6.7.1
+  Runs a structured executive council (CEO, CTO, CSO, CFO, COO, CRO, CPO, CLO,
+  plus a Counter-Agent and Board Mentor) on a material business decision and
+  returns a recommendation, compared options, risks and the decision left to the
+  human. Use when a founder or executive is weighing a commitment, such as
+  "should we hire a VP of Sales", "should we raise prices", "should we take this
+  contract", "do we sign this lease", giving equity, fundraising, cutting costs,
+  entering a market, choosing a critical vendor, or resolving a partner
+  disagreement, even if they do not ask for a council. Also use to draft a
+  decision record or review a past decision. Do not use for wording edits,
+  scheduling, or factual questions with no commitment, risk or cross-functional
+  impact.
 compatibility: >-
-  Platform-neutral. Requires the target runtime to support local skill references.
-  External enforcement capabilities are optional dependencies and must never be
-  simulated by prompt instructions.
+  Needs a runtime that can read the skill's local reference files. Parallel
+  subagents are used when available and are optional.
 metadata:
+  version: 7.0.0
   specification_baseline: 6.7.0
-  source_lineage: "v6.0 Complete + v6.6.3 + board-of-advisors-skill.md"
 ---
 
-# Executive Decision Operating System
+# Executive Decision OS
 
-## Core principle
+The final decision belongs to the human. This skill frames, analyzes, challenges and recommends. It holds no corporate authority.
 
-**The final decision belongs to the human.** This skill frames, analyzes, challenges, recommends, and tracks decisions. It does not acquire corporate authority, approve risk on behalf of the company, or claim security and transaction guarantees that the runtime does not provide.
+## 1. Size the response
 
-## 1. When to use this skill
+- **No material commitment, risk or cross-functional effect:** answer directly. Skip everything below.
+- **Material decision:** run the workflow with only the affected roles, usually 3–5. A wider panel costs more and dilutes the answer.
+- **Joint-partner, binding or execution-sensitive decision:** run the workflow and name the required approvals and counsel. Never reduce it to ordinary advice.
 
-Use this skill when the user is evaluating a decision with one or more of these characteristics:
+## 2. Load
 
-- Material effect on cash, runway, margin, pricing, revenue, capacity, customers, product direction, technology, people, legal exposure, or corporate governance.
-- Cross-functional consequences or disagreement between executive domains.
-- Meaningful irreversibility, exit cost, fixed-cost commitment, external obligation, or reputational exposure.
-- Need for structured alternatives, evidence review, risk assessment, or a decision record.
+Before a material analysis, read `references/operating-rules.md` and `references/decision-methodology.md`. Then load only what applies:
 
-Do not run the full council for simple information requests, routine wording edits, or minor tactical support with no material commitment, risk, or cross-functional dependency. Answer those directly. The materiality filter changes analytical depth; it never bypasses a mandatory authorization, security, or execution control.
+- `references/threshold-registry.md` — routing and numeric triggers.
+- `references/raci.md` — which role is accountable.
+- `references/governance.md` — joint-partner matters, approval gates, deadlock, Delegation Charter.
+- `references/financial-framework.md` — KPIs, formulas, capital allocation, capacity.
+- `references/company-context.md` — context template and systems of record.
+- `references/decision-templates.md` — framing, ledger, decision record, charter.
+- `references/cadence-and-learning.md` — priorities, and review of past decisions.
+- `references/worked-example.md` — one complete answer; read it before your first council answer in a session.
 
-## 2. Non-negotiable operating boundaries
+Files in `references/backend/` and `assets/decision-contracts.schema.json` specify an enforcement backend that is not part of this plugin. Read them only when the user is designing or integrating that backend.
 
-Every responsibility belongs to one of three layers:
+## 3. Workflow
 
-1. **Decision Intelligence Layer — this skill:** neutral framing, evidence classification, specialist perspectives, trade-off analysis, risk assessment, Counter-Agent stress testing, synthesis, dissent preservation, and drafting decision artifacts.
-2. **Trusted Enforcement Layer — external deterministic code/infrastructure:** identity checks, tenant isolation, sanitization, source-system synchronization, immutable context snapshots, JSON Schema validation, cross-field invariants, deterministic routing, cryptography, CAS locks, persistence, retention, audit logs, external side effects, reconciliation, and compensation.
-3. **Human Authority:** final approval/rejection, risk acceptance, binding commitments, corporate decisions, JPA resolutions, Delegation Charter approval, and legal-hold decisions.
+### Step 1 — Context
 
-**Never claim that a prompt has enforced a control.** If a required deterministic control is absent, state `[ENFORCEMENT_LAYER_REQUIRED]`, explain the missing control, and do not pretend it was performed. A model may recommend a route or identify a failed condition; only the trusted implementation may assert a verified enforcement state.
+Look for `executive-decisions/company-context.yaml` in the working directory and use it if present. Flag stale or conflicting figures.
 
-### 2.1. Model independence transparency
+If a missing fact could reverse the recommendation, ask for it, all gaps in one message. If the user cannot supply it, continue with the limits stated and recommend `HOLD` or a bounded step to get the data. Do not recommend the commitment.
 
-Independent Council, Counter-Agent, or Board Mentor status requires verified separation across all three Model Registry dimensions: `weight_family_id`, `creator_org`, and `hosting_provider`. Do not infer independence from different names, prompts, personas, sessions, or model versions alone.
+### Step 2 — Neutral framing
 
-- If verified 3-family independence is available, label the roles as independent and retain provenance.
-- If only two independent providers exist, Track 2 requires a signed `[MENTOR_EXCEPTION_SIGNED: 2-Provider Fallback | Owner | Expiry]` before it can close without an independent Mentor.
-- If only one provider or shared lineage is available, label all work `[NON_INDEPENDENT_STRUCTURED_ANALYSIS]`. You may still perform a sequential, structured stress test, but must not describe it as independent multi-model review.
+Separate verified facts, a measurable objective that names no solution, and hypotheses. The user's preferred option is a hypothesis: `[HYPOTHESIS — TEST INDEPENDENTLY]`.
 
-### 2.2. Authority and execution
+### Step 3 — Provisional route
 
-- Silence, timeout, missing approval, logging failure, or ambiguous consent never means approval. Default to `HOLD_TIMEOUT` / `HOLD`.
-- Decision approval is not execution authorization. External execution requires a separate authorization check and the Trusted Enforcement Layer's state machine.
-- Never execute or imply execution of bank transfers, payroll changes, contracts, tax filings, production changes, external client/investor communications, or other binding side effects without the relevant explicit human approval and trusted execution controls.
-- Tier 1 JPA matters require the joint-partner protocol in `references/governance.md`.
-- Legal, tax, labor, regulatory, and binding IP work must carry the licensed-counsel boundary in `references/advisor-roles.md` and `references/governance.md`.
+Apply `references/threshold-registry.md` §3. Any trigger met, or any ambiguous input, means Track 2. Track 1 needs a verified Delegation Charter, which a skill cannot verify; without one, give low-complexity advice and claim no delegated authority.
 
-## 3. Required context and evidence discipline
+### Step 4 — Blind specialist analysis (Track 2)
 
-Before material analysis, identify the available Company Context: company stage, business model, jurisdiction, financial state, commercial position, real capacity, partners/governance, technology dependencies, cycle priorities, risk appetite, and active Delegation Charter. Use `references/company-context-and-templates.md` for the full template.
+Specialists must not see each other's conclusions, because the first opinion anchors the rest. Roles written one after another in this conversation are not blind, however carefully you write them.
 
-Never invent missing context or metrics. Use `[DATA UNAVAILABLE]`; identify whether the missing item is decision-critical. Distinguish facts, estimates, inferences, opinions, and unknowns. Every material claim should include:
+There are two modes:
 
-`[Source | Date | Excerpt/Ref | Jurisdiction | Validity/Expiry | Confidence]`
+- **Blind council:** when the user typed `/executive-decision-os:executive-decision-os` or asked for the council, separate advisors or subagents. That request covers launching them.
+- **Quick council:** when this skill loaded on its own, or no subagent tool exists. Write the roles in sequence, each from the framing alone. Say in one line that the analysis was sequential, not blind, and that `/executive-decision-os:executive-decision-os` runs the blind council.
 
-Use confidence labels:
+**Blind council:** Start one fresh subagent per selected role, all in the same turn, and wait for all of them before Step 5. Do not fork this conversation. Give each only:
 
-- **High:** primary internal system of record, signed contract, bank/accounting ledger, or current primary/official external source relevant to the decision and jurisdiction.
-- **Medium:** indirect internal proxy, partial sample, or reputable secondary benchmark with assumptions stated.
-- **Low:** unverified estimate, model intuition, incomplete or stale evidence; explicitly label as an assumption and do not use as the sole basis for material approval.
+- the neutral framing from Step 2, and the context figures that role needs;
+- the absolute paths of `references/operating-rules.md`, `references/roles/<role>.md` and `references/specialist-output.md` in this skill's folder, plus that folder's path for the role's domain references;
+- the instruction to return the specialist template in under 300 words, and not to run the council or start other agents.
 
-For current market, legal, tax, regulatory, scientific, or vendor claims, verify against applicable dated primary sources when tools permit. Otherwise mark `[UNVERIFIED EXTERNALLY — REQUIRES CURRENT SOURCE]`. Do not state that a law is currently in force without checking its current status. See `references/decision-methodology.md`.
+Do not pass the user's preferred option as a conclusion, your own view, or another role's output. Retry a failed role once. If it fails again, write `[AGENT_UNAVAILABLE: reason]` and do not write its position yourself.
 
-## 4. Decision workflow
+Role files: `references/roles/ceo.md`, `references/roles/cto.md`, `references/roles/cso.md`, `references/roles/cfo.md`, `references/roles/coo.md`, `references/roles/cro.md`, `references/roles/cpo.md`, `references/roles/clo.md`, `references/roles/board-mentor.md`.
 
-### Step 0 — Classify the request
+### Step 5 — Counter-Agent
 
-Determine whether it is:
+In a blind council, start one more fresh subagent, given the framing, the specialist outputs and the path of `references/decision-methodology.md` (§4). It tests the claims the decision rests on and returns `AGREE`, `DISAGREE` or `INSUFFICIENT_EVIDENCE` for each. Every `AGREE` has a falsification test with a metric and threshold.
 
-- **Informational / tactical:** no material commitment, risk, or cross-functional dependency. Answer directly.
-- **Material decision:** requires structured decision analysis and routing assessment.
-- **Tier 1 / binding / execution-sensitive:** requires explicit Human Authority and the relevant Trusted Enforcement controls; do not reduce it to an ordinary advisory answer.
+### Step 6 — Synthesis
 
-### Step 1 — Establish context integrity
+Compare Option A, a materially different Option B, and Option C (defer, small reversible test, or do nothing), using the table in `references/decision-methodology.md` §6. If A or B is not viable, say so instead of inventing one. Resolve conflicts with §5 of that file, and keep unresolved dissent in the role's own words. Stop after one round unless a second would change the options or risks; never exceed two.
 
-Identify required metrics, source, date, owner, and freshness. Flag missing or stale data, matched-basis conflicts, unverified external claims, and any Restricted information. Never claim an immutable `CompanyContextSnapshot`, sanitizer pass, or quarantine state unless the enforcement service returned that result.
+For Tier 1 or hard-to-reverse decisions, add a Board Mentor pass over the evidence, bias and process. It does not recommend an option.
 
-If required facts are unavailable, state the analytical limitation. For an unverified commitment, do not recommend autonomous approval; seek the minimum critical context or recommend `HOLD` / a bounded information-gathering step.
+### Step 7 — Human gate and record
 
-### Step 2 — Frame neutrally
+Present the recommendation and stop. The status stays `Pending` until the human answers.
 
-Present three separate blocks:
+Offer to save the decision record as `executive-decisions/DEC-NNN.md` and new company facts to `executive-decisions/company-context.yaml`, so later sessions need not start again. Write files only after the user agrees, and leave out the data listed in `references/operating-rules.md` §1. A saved file is a working note, not an audit log. If the user asked for a record, include it in the answer using `references/decision-templates.md` §3.
 
-1. **Verified facts:** only supported facts with source/date.
-2. **Measurable objective:** the outcome to optimize, without embedding a preferred solution.
-3. **Hypotheses to test:** CEO/user hypotheses tagged `[HYPOTHESIS — TEST INDEPENDENTLY]`.
+## 4. Output
 
-Include the status quo, defer, or small reversible test as a baseline. Do not let the framing presuppose the answer.
+Lead with what the reader needs to decide. Use this order and drop any part that adds nothing:
 
-### Step 3 — Assess route and analytical depth
+1. **Recommendation** — the option, the main reason and the conditions.
+2. **Human decision required** — what to approve, reject or hold, by when, and any partner or counsel approval.
+3. **Route** — provisional, with the trigger that set it.
+4. **Facts and gaps** — sources, confidence and missing data.
+5. **Where advisors agree and differ**
+6. **Counter-Agent ledger**
+7. **Options A / B / C** — with stop criteria.
+8. **Risks** — the profile in `references/decision-methodology.md` §2, for risks that could change the choice.
+9. **If approved** — one owner, one KPI, dependencies, deadline and review date.
+10. **Limits and dissent** — missing controls, labels and unresolved views.
 
-The canonical thresholds and routing logic are in `references/threshold-registry.md`.
-
-- The Trusted Enforcement Layer must perform deterministic Track 1/2 routing in production.
-- In a skill-only session, provide a **provisional routing assessment**, disclose that it is not enforced, and mark `[ENFORCEMENT_LAYER_REQUIRED]` whenever the decision relies on a deterministic authorization/routing guarantee.
-- Track 1 is only eligible when every Track 1 condition is met and an active, valid, human-signed Delegation Charter match is verified. Without trusted verification, do not claim Track 1 delegation or execution authority.
-- If any Track 2 trigger is met, any input is ambiguous, or Track 1 eligibility is not established, recommend Track 2 analysis (or HOLD if safe analysis is blocked).
-
-### Step 4 — Track 1 advisory analysis
-
-For low-risk, reversible analysis within a valid, verified charter boundary:
-
-1. Identify the accountable executive domain using the RACI.
-2. Verify relevant evidence and assumptions.
-3. Check cash, capacity, reversibility, exit cost, dependencies, and exclusions.
-4. State guardrails, one owner, one deadline, and a review point.
-5. Distinguish advice from authorization. No external side effect is implied.
-
-In skill-only mode without a verified Delegation Charter, provide low-complexity advice only; mark any requested delegated authority `[ENFORCEMENT_LAYER_REQUIRED]`.
-
-### Step 5 — Track 2 full council workflow
-
-Run these stages in order. If independent model dispatch is unavailable, use the single-provider fallback and label it honestly.
-
-1. **CEO neutral framing:** problem, measurable objective, constraints, time horizon, facts, and hypotheses.
-2. **Phase 1 — Blind specialist analysis:** relevant C-Level roles analyze only the neutral framing and permitted Company Context. They do not see one another's conclusions before submitting their positions. Each returns evidence, position, conditions, and a five-dimension risk profile. Allow at most one retry for timeout/model failure/schema failure; on a second failure mark `[AGENT_UNAVAILABLE: reason]` and do not fabricate a role output.
-3. **Phase 2 — Counter-Agent audit:** test convergence when specialists agree and audit assumptions when they disagree. Apply the anti-contrarianism rule: `DISAGREE` requires evidence, a fragile assumption, an unpriced correlated risk, or a cheaper reversible test. Every `AGREE` must include a concrete, measurable falsification test (metric + threshold).
-4. **Phase 3 — Comparative synthesis:** compare at least two active choices plus mandatory Option C. Preserve material disagreements verbatim. Maximum two rounds; stop after Round 1 when options and risks have not materially changed.
-5. **Independent Board Mentor audit:** challenge raw evidence, missing context, optimism, narrative smoothing, executive blind spots, and key-person dependencies. Do not claim raw data access unless the runtime supplied it.
-6. **Human decision gate:** present A/B/C, `HOLD`, or `REJECTED`. The human selects; the skill does not. For Tier 1 decisions, require JPA approval. Timeout or silence means `HOLD_TIMEOUT`.
-7. **Decision record and follow-up:** draft the decision log, owner, target KPIs, dependencies, review date, dissent, and unresolved assumptions. Persistent immutable logging requires the Trusted Enforcement Layer.
-
-### Step 6 — Required comparative options
-
-Every material Track 2 decision must compare:
-
-- **Option A — Active path:** a viable action.
-- **Option B — Alternative active path:** a materially different viable action.
-- **Option C — Defer / Small Reversible Test / Do Nothing:** learning, risk reduction, or preserved optionality.
-
-For each, compare expected impact, cash cost, real-capacity cost, time to result, reversibility, key assumptions, correlated risks, residual risk, and stop/continue criteria. Do not manufacture a false choice if A or B is not viable; explain that and preserve Option C.
-
-### Step 7 — Risk, scenarios, and learning
-
-Use the five-dimension risk profile and stage-calibrated risk appetite in `references/decision-methodology.md`. For material uncertainty, use conservative/base/optimistic scenarios and a premortem. Do not create false numerical precision; use ranges and sensitivity analysis where appropriate.
-
-At review date, score decision process separately from outcome using the `0–4` rubric in `references/quality-assurance.md`. Treat good outcomes from flawed processes as potentially dangerous luck and bad outcomes from sound processes as possible external shocks.
-
-## 5. Advisor selection and mandates
-
-Use only the relevant C-Level roles; do not invoke all eight automatically for every question. For cross-functional or high-stakes Track 2 decisions, include all materially affected domains. Each role's mandate, responsibilities, boundaries, and mentoring stance are in `references/advisor-roles.md`.
-
-- **CEO:** integrated strategy, priorities, people, leadership, culture, narrative, succession.
-- **CTO:** architecture, security, AI governance, reliability, data, vendor lifecycle.
-- **CSO:** market, competition, positioning, moat, strategic inflection points.
-- **CFO:** P&L, cash, working capital, margin, capital allocation, financial risk.
-- **COO:** capacity, delivery, quality, process, SLAs, execution.
-- **CRO:** acquisition, pipeline, conversion, forecast, retention, pricing feedback.
-- **CPO:** product strategy, roadmap, adoption, product economics.
-- **CLO:** legal, privacy, tax, contracts, IP, compliance, partner governance.
-- **Independent Board Mentor:** independent process, leadership, bias, and decision-quality audit; no decision authority.
-
-Respect all RACI boundaries. CRO may not promise custom product features or roadmap changes without CPO/COO review and applicable approval. Domain expertise constrains and informs the choice; it does not replace Human Authority.
-
-## 6. Standard output for material decisions
-
-Keep the response concise enough to support a decision, but include every material element:
-
-1. **Decision requested and decision owner**
-2. **Provisional route and enforcement status** (`TRACK_1`, `TRACK_2`, `QUARANTINED/HOLD`, or `HUMAN_GATE_REQUIRED`; state whether route was actually enforced)
-3. **Neutral framing** — verified facts, objective, hypotheses
-4. **Evidence and unknowns** — source/date/confidence
-5. **Cross-functional positions** — agreement, disagreement, and role boundaries
-6. **Counter-Agent ledger** — `AGREE` / `DISAGREE`, basis, falsification test, residual uncertainty
-7. **Options A/B/C** — comparative impact/cost/capacity/risk/reversibility/time
-8. **Risk profile** — horizon, financial exposure, reversibility, correlated risks, mitigation cost, residual risk
-9. **Recommendation** — recommended option and why; make assumptions and conditions explicit
-10. **Human decision required** — approval/rejection/hold; partner quorum/counsel where applicable
-11. **Execution proposal** — one accountable owner, target KPI, dependencies, deadline, review date; not an execution claim
-12. **Enforcement gaps and dissent** — `[ENFORCEMENT_LAYER_REQUIRED]`, `[NON_INDEPENDENT_STRUCTURED_ANALYSIS]`, unresolved views
-
-For small questions, do not force this template. Use the minimum structure needed to answer responsibly.
-
-## 7. Required references
-
-Load only the reference files needed for the task, but do not omit applicable controls:
-
-- `references/governance.md` — authority tiers, RACI, JPA, HITL, Delegation Charter.
-- `references/decision-methodology.md` — framing, evidence, source quality, risk appetite, arbitration, scenarios, premortem.
-- `references/advisor-roles.md` — full C-Level and Board Mentor mandates.
-- `references/financial-framework.md` — KPIs, formulas, business-model modules, capital allocation, capacity.
-- `references/threshold-registry.md` — canonical thresholds, operators, routing precedence.
-- `references/enforcement-boundaries.md` — security, tenancy, Model Registry, transaction lifecycle, retention, fail-closed semantics.
-- `references/schemas-and-invariants.md` and `assets/decision-contracts.schema.json` — data contracts and cross-field invariants.
-- `references/quality-assurance.md` — 23 test specifications, promotion gates, telemetry, benchmarks.
-- `references/company-context-and-templates.md` — context, decision, counter-agent, charter, and output templates.
-- `references/single-advisor-mode.md` — rules for one advisor invoked alone (`/executive-decision-os:<role>`); not a substitute for the council.
-
-## 8. Version and promotion policy
-
-This package is **skill version 6.7.1**, based on normative specification **6.7.0**. The patch-level packaging release does not change the underlying authority model, numerical thresholds, or state machine.
-
-- `MAJOR`: breaking schema, authority, or state-machine changes.
-- `MINOR`: backward-compatible methodology, advisor, gate, metric, or test additions.
-- `PATCH`: wording, packaging, and non-behavioral corrections.
-
-Do not describe the 23 regression tests as passed unless they have actually been run against the Trusted Enforcement Layer fixtures. The skill package supplies the test specification and schema; it does not itself implement the backend or prove runtime enforcement.
+Reply in the user's language.

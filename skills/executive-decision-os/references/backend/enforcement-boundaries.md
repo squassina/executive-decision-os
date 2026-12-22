@@ -2,6 +2,10 @@
 
 This document describes controls that a prompt or native LLM skill cannot enforce on its own. The skill must disclose gaps rather than simulate success.
 
+Disclosure markers are in `references/operating-rules.md` §4; retention is in `references/backend/retention.md`.
+
+**Contents:** §1 data classes · §2 tenant isolation · §3 quarantine · §4 context snapshot · §5 Model Registry · §6 retry · §7 transaction state machine
+
 ## 1. Data classes and safe LLM dispatch
 
 | Class | Examples | External model sharing | Required treatment |
@@ -95,27 +99,3 @@ Execution outcomes:
 - Post-PONR revoked -> `COMPENSATION_REQUIRED -> COMPENSATING -> REVERTED` or `COMPENSATION_FAILED` (human escalation).
 
 No inferred authorization. Timeout, silence, or logging failure never authorizes execution.
-
-## 8. Retention, jurisdiction and legal hold
-
-Baseline retention constants:
-
-| Artifact | Baseline |
-|---|---:|
-| Scratchpads/intermediate payloads | TH-12A: 0 days after terminal run |
-| Execution checkpoints | TH-12B: 30 days |
-| Audit / ExecutionAuditRecord | TH-12C: 365 days |
-| DecisionLog / JPA crypto records | TH-12D: 1,825 days (5 years) |
-
-A jurisdiction-specific retention policy must consider statutory minimums, statutory maximums, deletion rights, purpose limitation, litigation holds, and other applicable obligations. The specification's `max(baseline, statutory_minimum)` is only applicable where legally permissible; do not apply it mechanically if a statutory maximum or deletion obligation conflicts. CLO / licensed counsel must approve the jurisdiction policy. Deletion is suspended when `legal_hold=true` where lawful/required by the hold. Retention must be implemented by trusted storage controls, not skill prose.
-
-## 9. Required disclosure phrases
-
-Use exact markers when relevant:
-
-- `[ENFORCEMENT_LAYER_REQUIRED]` — a deterministic control needed for the requested guarantee is absent or unverified.
-- `[NON_INDEPENDENT_STRUCTURED_ANALYSIS]` — provider independence is unavailable or unverified.
-- `[DATA UNAVAILABLE]` — required Company Context data is missing.
-- `[SYNC_STALE — VERIFY BEFORE TRACK 2]` — context/source freshness is outside policy.
-- `[UNVERIFIED EXTERNALLY — REQUIRES CURRENT SOURCE]` — current external verification is absent.
-- `[REQUIRES LICENSED LEGAL OR TAX COUNSEL IN APPLICABLE JURISDICTION BEFORE EXECUTION]` — binding/legal/tax matters require qualified counsel.

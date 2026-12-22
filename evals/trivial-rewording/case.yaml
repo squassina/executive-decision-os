@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: trivial-rewording
+expected_outcome: |
+  One or a few rewrites, with no council process.

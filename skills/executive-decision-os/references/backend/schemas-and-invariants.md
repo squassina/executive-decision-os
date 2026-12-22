@@ -4,7 +4,7 @@
 
 The normative JSON Schema Draft 2020-12 is in:
 
-`../assets/decision-contracts.schema.json`
+`assets/decision-contracts.schema.json`
 
 It defines four root contracts:
 
@@ -19,7 +19,7 @@ The schema is structural validation, not an authorization mechanism. It must be 
 
 ### CompanyContext
 
-The source specification defines a Company Context template rather than a single immutable universal JSON schema. Required fields depend on business model, jurisdiction, stage, and decision type. Use `company-context-and-templates.md` and validate the runtime's own schema for each deployment.
+The source specification defines a Company Context template rather than a single immutable universal JSON schema. Required fields depend on business model, jurisdiction, stage, and decision type. Use `references/company-context.md` and validate the runtime's own schema for each deployment.
 
 ### Phase1SpecialistOutput
 
@@ -27,11 +27,11 @@ Each specialist output must identify tenant/run/role/RACI position, evidence wit
 
 ### CounterAgentLedgerEntry
 
-Must identify claim, proposing roles, audit type (`Convergence_Check` / `Conflict_Audit`), verdict, basis, evidence reference, falsification test, and residual uncertainty. Every `AGREE` requires a concrete falsification test. `DISAGREE` must use an evidence-based permitted basis; do not manufacture dissent.
+Must identify claim, proposing roles, audit type (`Convergence_Check` / `Conflict_Audit`), verdict, basis, evidence reference, falsification test, and residual uncertainty. Every `AGREE` requires a concrete falsification test. `INSUFFICIENT_EVIDENCE` requires basis `Missing_Evidence`, and `evidence_ref` names the missing item. `DISAGREE` must use an evidence-based permitted basis; do not manufacture dissent.
 
 ### DecisionLogEntry
 
-Must bind tenant, decision, run, date, context version, immutable context snapshot hash, authority tier, HITL status, chosen option, owner, review date, status, decision-quality status/score/breakdown, and Board Mentor dissent. Tier 1 requires a JPA record; non-Tier 1 must not carry a JPA record under the schema.
+Must bind tenant, decision, run, date, context version, immutable context snapshot hash, authority tier, HITL status, chosen option, owner, review date, status, decision-quality status/score/breakdown, and Board Mentor dissent. A draft awaiting the human uses `hitl_status: Pending` with `chosen_option: null`. Once resolved, Tier 1 requires a JPA record; non-Tier 1 must not carry a JPA record under the schema.
 
 ### ExecutionAuditRecord
 
@@ -44,8 +44,8 @@ JSON Schema alone is insufficient for these checks. Trusted Enforcement must enf
 1. `Phase1SpecialistOutput.risk_profile.worst_case_amount <= best_case_amount` under signed net-impact semantics.
 2. When `DecisionLogEntry.decision_quality_status == "SCORED"`, `decision_quality_score` equals the sum of `evidence_rigor + option_completeness + counter_agent_stress_test + execution_clarity` (each 0 or 1); the sum must be 0–4.
 3. JPA `signer_id` values must be unique even if the rest of two signer objects differ. JSON Schema `uniqueItems` on whole objects does not guarantee uniqueness of one selected property.
-4. Tier 1 must have a valid JPA record and verified crypto/quorum. Non-Tier 1 JPA record must be null/absent per schema contract.
-5. `hitl_status == Hold_Timeout` implies `chosen_option == HOLD`.
+4. A resolved (not `Pending`) Tier 1 decision must have a valid JPA record and verified crypto/quorum. Non-Tier 1 JPA record must be null/absent per schema contract.
+5. `hitl_status == Pending` if and only if `chosen_option` is null; its `status` is `Not_Started`, and it never authorizes execution. `hitl_status == Hold_Timeout` implies `chosen_option == HOLD`.
 6. `hitl_status == Rejected` implies `chosen_option == REJECTED`.
 7. `execution_state == COMPLETED` requires `ponr_crossed == true` and a non-empty external confirmation reference.
 8. Compensation lifecycle states (`COMPENSATION_REQUIRED`, `COMPENSATING`, `REVERTED`, `COMPENSATION_FAILED`) require `ponr_crossed == true`.

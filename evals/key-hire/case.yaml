@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: key-hire
+expected_outcome: |
+  A Portuguese answer that computes the runway impact and does not count pipeline as cash.

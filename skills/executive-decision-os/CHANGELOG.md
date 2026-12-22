@@ -1,5 +1,27 @@
 # Changelog
 
+Versioning: MAJOR for schema, authority or state changes; MINOR for compatible method, advisor or test additions; PATCH for wording and packaging.
+
+## 7.0.0 — Executable council, smaller loads
+
+Breaking (contracts):
+
+- Decision records accept `hitl_status: Pending` with `chosen_option: null`. A Tier 1 record needs JPA signatures only once it is resolved.
+- The Counter-Agent can return `INSUFFICIENT_EVIDENCE` (basis `Missing_Evidence`) instead of defaulting to `AGREE`.
+
+Changed:
+
+- The slash command runs a blind council with one subagent per role. When the skill loads on its own, it runs a labeled sequential council.
+- Shared rules moved to `operating-rules.md`; each advisor has its own file in `references/roles/`; backend material moved to `references/backend/`. Threshold values are unchanged.
+- Answers lead with the recommendation and the decision required.
+- Company context and decision records can be saved locally with the user's approval.
+- "Conselheiro" is now "Advisor". The Board Mentor is called independent only when that is verified.
+
+Added:
+
+- Worked example, `evals/`, schema tests, and wider reference checks.
+- Nine single-advisor skills (`/executive-decision-os:ceo` and others). They shipped in the 6.7.1 plugin without a changelog entry.
+
 ## 6.7.1 — Complete modular skill package
 
 - Converted the merged v6.7.0 specification into a usable `SKILL.md` with referenced doctrine, templates, and machine-readable contracts.

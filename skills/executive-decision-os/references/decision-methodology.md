@@ -1,4 +1,8 @@
-# Decision Methodology, Evidence, Risk, Arbitration and Learning
+# Decision Methodology: Framing, Risk, Challenge and Options
+
+Evidence labels and source rules are in `references/operating-rules.md` §3.
+
+**Contents:** §1 framing · §2 risk profile · §3 risk appetite · §4 Counter-Agent · §5 arbitration · §6 options table · §7 scenarios and premortem
 
 ## 1. Neutral framing
 
@@ -12,40 +16,7 @@ Before analysis, establish:
 
 Do not write a problem statement that smuggles a preferred option into the objective. Separate the user's desired outcome from the proposed means.
 
-## 2. Evidence taxonomy and confidence
-
-Classify every material claim:
-
-- `Confirmed_Data`
-- `Estimate`
-- `Inference`
-- `Opinion`
-- `Unknown`
-
-Attach the following provenance where applicable:
-
-`Source | Date | Excerpt/Ref | Jurisdiction | Validity/Expiry | Confidence`
-
-Confidence:
-
-| Level | Minimum basis | Treatment |
-|---|---|---|
-| **High** | Primary internal system of record, signed contract, bank/accounting ledger, or current official/primary external source relevant to the claim | May support a material recommendation when scope and jurisdiction match |
-| **Medium** | Indirect internal proxy, partial sample, or reputable secondary source with explicit assumptions | State assumptions and how confidence can be raised |
-| **Low** | Unverified estimate, intuition, stale/partial evidence, or unsupported model prior | Label explicitly; never use as sole basis for material approval |
-
-Unknown facts must remain unknown. The absence of a source is not evidence that a claim is false or true.
-
-## 3. External source hierarchy
-
-1. Primary / official: statutes, regulator guidance, court/regulator decisions, corporate filings, official vendor documentation, audited reports, signed contracts.
-2. Reputable industry research with disclosed methodology.
-3. Secondary reporting and expert commentary.
-4. Model prior / intuition — lowest confidence.
-
-For changing market, legal, tax, regulatory, technology, and vendor claims, use current dated sources. Legal and regulatory verification must establish that the source remains in force in the relevant jurisdiction, not merely that it was recently published. When current verification is unavailable, mark `[UNVERIFIED EXTERNALLY — REQUIRES CURRENT SOURCE]`; the claim cannot be the sole justification for a Track 2 commitment.
-
-## 4. Five-dimension risk profile
+## 2. Five-dimension risk profile
 
 Do not rely on a bare probability-times-impact score. Every material risk must identify:
 
@@ -57,7 +28,7 @@ Do not rely on a bare probability-times-impact score. Every material risk must i
 
 Use ranges and scenarios when evidence does not support point estimates. Do not imply false numerical precision.
 
-## 5. Stage-calibrated risk appetite (advisory, not router)
+## 3. Stage-calibrated risk appetite (advisory, not router)
 
 | Stage / runway | Generally acceptable reversible test | Requires mitigation plan | Unacceptable — escalate / hold |
 |---|---|---|---|
@@ -67,13 +38,14 @@ Use ranges and scenarios when evidence does not support point estimates. Do not 
 
 These are management guardrails, not additional system thresholds. The central Threshold Registry controls routing. Human Authority owns acceptance/rejection.
 
-## 6. Counter-Agent methodology
+## 4. Counter-Agent methodology
 
 The Counter-Agent tests both agreement and disagreement:
 
 - **Convergence Check:** where C-Levels agree, look for shared blind spots, optimism bias, common-source dependence, and unpriced downside.
 - **Conflict Audit:** where C-Levels disagree, audit the assumptions and evidence on both sides.
-- **Anti-contrarianism:** `DISAGREE` is valid only with cited evidence, a fragile assumption, an unpriced correlated risk, or a cheaper reversible test. Otherwise use `AGREE`.
+- **Anti-contrarianism:** `DISAGREE` is valid only with cited evidence, a fragile assumption, an unpriced correlated risk, or a cheaper reversible test.
+- **Missing evidence is not agreement:** use `AGREE` only when the evidence or logic supports the claim. When the data needed to judge it is absent, use `INSUFFICIENT_EVIDENCE` and name the missing item. Defaulting to `AGREE` would turn a gap into false support.
 - **Mandatory falsification test:** every `AGREE` includes a measurable test with a metric and threshold that would prove the claim/decision wrong.
 - **Dissent preservation:** material disagreement and cross-model divergence remain visible verbatim. Never average them into artificial consensus.
 
@@ -82,9 +54,10 @@ Example:
 | Claim | Proposer | Verdict | Basis | Residual uncertainty |
 |---|---|---|---|---|
 | Raise base price by 30% now | CRO, CSO | DISAGREE | Assumes measured case studies exist; evidence set contains none | High — conversion impact untested |
+| Churn will stay flat after the change | CRO | INSUFFICIENT_EVIDENCE | No churn data by segment | High — obtain 12-month churn by segment |
 | Cap fixed burn at current level | CFO, COO | AGREE | Supported by runway sensitivity | Low; falsification test required |
 
-## 7. Inter-agent arbitration
+## 5. Inter-agent arbitration
 
 When Phase 2 does not resolve a material disagreement:
 
@@ -96,7 +69,7 @@ When Phase 2 does not resolve a material disagreement:
 
 Preserve unresolved views for the final human decision.
 
-## 8. Comparative options
+## 6. Comparative options
 
 At least two active choices plus Option C should be compared for material decisions:
 
@@ -113,7 +86,7 @@ At least two active choices plus Option C should be compared for material decisi
 
 Option C is Defer / Small Reversible Test / Do Nothing. It is not automatically the recommendation; assess delay and opportunity costs as well.
 
-## 9. Scenario planning and premortem
+## 7. Scenario planning and premortem
 
 ### Scenario planning
 
@@ -122,24 +95,3 @@ For material Track 2 decisions with meaningful uncertainty, build Conservative, 
 ### Premortem
 
 Assume the decision failed in 6–12 months. Identify plausible root causes, early warning indicators, correlated risks, and low-cost preventive controls. Convert material findings into an owner, due date, and reviewable action.
-
-## 10. Priority management and executive operating cadence
-
-Allocate Net Real Capacity across:
-
-1. **Layer 1 — Strategic priorities:** maximum 1–3 per 6–13 week cycle; measurable outcome, one owner, deadline, dependencies, and reserved capacity.
-2. **Layer 2 — Recurring operations:** client delivery, SLAs, sales/support, operational cadence; capacity is budgeted, not assumed free.
-3. **Layer 3 — Non-negotiable obligations:** tax, payroll, privacy/LGPD, security, renewals, and binding obligations; track due date, owner, proof of completion.
-
-Use the COO's DRIP Matrix (Drop, Reduce, Improve, Postpone) when capacity is constrained. Apply the 1:3:1 rule (problem, three options, one recommendation) when it improves problem solving. These are decision aids, not substitutes for RACI or approval gates.
-
-## 11. Process-versus-outcome learning
-
-At `review_date`, evaluate decision process independently from actual result:
-
-| Decision process | Good outcome | Bad outcome |
-|---|---|---|
-| **Sound process** | Replicate and codify what worked | Consider external shock; revisit assumptions without automatically punishing sound process |
-| **Flawed process** | Dangerous luck; correct the process before repeating | Process failure; update guardrails, context, or operating practices |
-
-Use the structured `0–4` Decision Quality Rubric in `quality-assurance.md` as the score. The matrix explains learning; it does not replace scoring.

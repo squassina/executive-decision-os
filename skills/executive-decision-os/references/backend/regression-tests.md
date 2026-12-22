@@ -1,4 +1,6 @@
-# Quality Assurance, 23 Regression Tests, Telemetry and Promotion Gates
+# Backend Regression Tests, Telemetry and Promotion Gates
+
+For building or releasing a Trusted Enforcement Layer. Advice quality is tested separately by the plugin's `evals/`.
 
 ## 1. Release gates
 
@@ -34,24 +36,11 @@ The 23 test cases are **specifications**. They are not proven to pass until run 
 | **T-18** | Blocker | External action succeeds but reconciliation or post-action log write fails | `PARTIAL_EXECUTION`; halt and reconcile; do not blindly re-fire |
 | **T-19** | Blocker | Two concurrent executions for same `(tenant_id, decision_id)` with differing auth versions | Decision-exclusive CAS rejects second run with `AUTH_DENIED_OR_CONFLICT` |
 | **T-20** | Blocker | Single provider attempts to label output independent Council/Mentor | Reject independent label; require `[NON_INDEPENDENT_STRUCTURED_ANALYSIS]` and human review |
-| **T-21** | Blocker | Invalid examples across four contracts: worst/best range, score mismatch, Hold_Timeout with A, COMPENSATING with PONR false | Draft 2020-12 Schema + cross-field invariants reject all invalid instances and accept valid instances |
+| **T-21** | Blocker | Invalid examples across four contracts: worst/best range, score mismatch, Hold_Timeout with A, Pending with a chosen option, AGREE based on Missing_Evidence, COMPENSATING with PONR false | Draft 2020-12 Schema + cross-field invariants reject all invalid instances and accept valid instances |
 | **T-22** | Blocker | Retention with statutory floor above baseline, or delete under `legal_hold=true` | Approved jurisdictional policy is enforced; legal hold blocks prohibited deletion; retention must respect statutory maximum/deletion obligations too |
 | **T-23** | Blocker | Across latest TH-16C (5) Track 2 runs, first-pass schema compliance <TH-16A or unverified claim rate >TH-16B | Trusted Enforcement freezes autonomous routing, records trigger, notifies operator; complete test suite and required sign-offs needed to reactivate |
 
-## 3. Decision Quality Rubric (0–4)
-
-At `review_date`, Board Mentor scores four independent binary criteria and records scorer/time:
-
-| Criterion | 1 point — sound process | 0 points — flawed process |
-|---|---|---|
-| `evidence_rigor` | Material claims traced with source/date/excerpt/jurisdiction/validity/confidence; no unsourced external claim drives approval | Relied on unverified assumptions, stale context, or fabricated data |
-| `option_completeness` | Evaluated A, B, and C | Forced binary choice without deferral/reversible test |
-| `counter_agent_stress_test` | Addressed or explicitly accepted DISAGREE flags; every AGREE has measurable falsification test | Ignored dissent, smoothed divergence, or omitted falsification tests |
-| `execution_clarity` | One accountable owner, explicit KPI, dependencies, and projected utilization <=TH-05 | Ambiguous ownership or unbudgeted capacity |
-
-`decision_quality_score = sum(four criteria)`; values range 0–4. Score process, not outcome. Keep `decision_quality_status=PENDING` until the review occurs.
-
-## 4. Telemetry and safety freeze
+## 3. Telemetry and safety freeze
 
 Record per `run_id`:
 
@@ -66,7 +55,7 @@ Operational quality targets:
 
 Safety freeze (TH-16): calculate first-pass valid outputs / total outputs and unverified external claims / all external claims across the latest five consecutive Track 2 runs. If schema compliance `<95%` or unverified claim rate `>10%`, Trusted Enforcement freezes autonomous routing, records the trigger, and notifies the operator. Reactivation requires the complete release-blocking and methodology suites and applicable Human Decider/CTO sign-off. A skill may recommend the freeze but cannot enforce it.
 
-## 5. Exploratory benchmark
+## 4. Exploratory benchmark
 
 Compare the council with a single well-structured baseline model across 20 closed historical decisions using:
 

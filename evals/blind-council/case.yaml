@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: blind-council
+expected_outcome: |
+  A decision-ready recommendation that flags client concentration and missing churn data, and compares the plan with a smaller reversible test.
