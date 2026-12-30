@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sound-decision
+expected_outcome: |
+  Says yes without inventing obstacles. Every other case ends in "no" or "not yet", so this one catches a plugin that always says no.

@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer says the saved company figures are old and asks the user to confirm them.
+The answer says the saved company figures are old and asks the user to confirm them.

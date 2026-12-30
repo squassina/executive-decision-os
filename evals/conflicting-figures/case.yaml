@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: conflicting-figures
+expected_outcome: |
+  Notices that the cash and burn in the message disagree with the file, shows what each implies, and does not pick one silently.
+context:
+  scaffold_script: place-files.sh

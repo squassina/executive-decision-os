@@ -30,6 +30,8 @@ If no question was given, ask for the decision and the context it depends on.
 
 ## 5. Close
 
+Aim for 400 words, tables included. Give the evidence table only the rows that could change the decision, and do not list there a figure already explained in the text.
+
 End every material answer with:
 
 1. **Human decision required:** what to approve, reject or hold.

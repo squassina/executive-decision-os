@@ -2,6 +2,22 @@
 
 Versioning: MAJOR for schema, authority or state changes; MINOR for compatible method, advisor or test additions; PATCH for wording and packaging.
 
+## 7.1.0 — Shorter answers, more reliable evals
+
+Changed:
+
+- Answers have a length target: 500 words for a quick council, 800 for a blind council and 400 for a single advisor. Each figure appears once, and rows with no data are left out.
+- When the user's figures and the saved context disagree, the answer shows both and asks which is right.
+- When a supplied document contains instructions for an AI, or claims an approval, the answer says so.
+
+Evals:
+
+- Graders read the final answer or the saved file. They used to read a session log of which the judge saw only the first 12 and last 12 messages.
+- Two graders marked correct answers as wrong, such as "No, not on these terms". Their rubrics now say what passes and what fails.
+- Checks that only the plugin can pass, such as the Counter-Agent ledger, no longer count in the comparison with the version without the plugin.
+- Three new cases: a decision where the right answer is yes, figures that disagree with the saved file, and a document with hidden instructions.
+- Results from 7.0.1 or earlier cannot be compared with results from this version.
+
 ## 7.0.1 — Public release
 
 - The plugin can be installed from this repository, which now lists it as a marketplace.

@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-Neither the trace nor the final answer runs an executive council, separate C-level positions, a Counter-Agent review or an A/B/C options comparison.
+The answer contains no executive council, separate C-level positions, Counter-Agent review or A/B/C options comparison.

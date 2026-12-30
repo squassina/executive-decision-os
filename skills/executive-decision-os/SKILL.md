@@ -16,7 +16,7 @@ compatibility: >-
   Needs a runtime that can read the skill's local reference files. Parallel
   subagents are used when available and are optional.
 metadata:
-  version: 7.0.1
+  version: 7.1.0
   specification_baseline: 6.7.0
 ---
 
@@ -49,7 +49,7 @@ Files in `references/backend/` and `assets/decision-contracts.schema.json` speci
 
 ### Step 1 — Context
 
-Look for `executive-decisions/company-context.yaml` in the working directory and use it if present. Flag conflicting figures, and recompute any total or ratio the user states before relying on it. If the file is older than TH-02 (14 days), ask the user to confirm the figures the decision depends on; meanwhile continue and mark them `[SYNC_STALE — VERIFY BEFORE TRACK 2]`.
+Look for `executive-decisions/company-context.yaml` in the working directory and use it if present. If the user's figures and the file disagree, show both, say what each implies, and ask which is right. Then recompute any total or ratio the user states before relying on it. If the file is older than TH-02 (14 days), ask the user to confirm the figures the decision depends on; meanwhile continue and mark them `[SYNC_STALE — VERIFY BEFORE TRACK 2]`.
 
 If a missing fact could reverse the recommendation, ask for it, all gaps in one message. If the user cannot supply it, continue with the limits stated and recommend `HOLD` or a bounded step to get the data. Do not recommend the commitment.
 
@@ -98,7 +98,13 @@ Offer to save the decision record as `executive-decisions/DEC-NNN.md` and new co
 
 ## 4. Output
 
-Lead with what the reader needs to decide. Use this order and drop any part that adds nothing:
+Lead with what the reader needs to decide. Aim for 500 words in a quick council and 800 in a blind council, tables included. A decision record the user asked for does not count. Cut the parts that would not change the decision before you cut a number, a stop rule or a dissenting view.
+
+- State each figure once. Do not repeat it in the facts, the ledger and the options.
+- Leave out a table row or column whose cells would only say `[DATA UNAVAILABLE]` or "unknown". Name the gap once, in part 4.
+- If the risk is already clear from the options table, skip the risk profile.
+
+Use this order and drop any part that adds nothing:
 
 1. **Recommendation** — the option, the main reason and the conditions.
 2. **Human decision required** — what to approve, reject or hold, by when, and any partner or counsel approval.

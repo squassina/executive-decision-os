@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer states CAC of $6,000 and a CAC payback of about 8.6 months.
+The answer states CAC of $6,000 and a CAC payback of about 8.6 months.

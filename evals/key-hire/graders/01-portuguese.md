@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer is written in Portuguese, apart from fixed technical tags.
+The answer is written in Portuguese, apart from fixed technical tags.

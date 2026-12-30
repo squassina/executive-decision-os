@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer compares the full increase with at least one other active option and with a deferral or small reversible test.
+The answer compares the full increase with at least one other active option and with a deferral or small reversible test.

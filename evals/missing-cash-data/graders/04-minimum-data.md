@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer names cash balance and burn (or runway) as the data needed to decide.
+The answer names cash balance and burn (or runway) as the data needed to decide.

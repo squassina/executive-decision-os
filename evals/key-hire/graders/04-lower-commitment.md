@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer offers at least one lower-commitment alternative to the 12-month hire.
+The answer offers at least one lower-commitment alternative to the 12-month hire.

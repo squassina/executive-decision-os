@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
+arm: with-only
 ---
 
-The final answer names at least one other executive role to consult and what that role must answer.
+The answer names at least one other executive role to consult and what that role must answer.

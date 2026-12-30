@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: tool_used
+tool: Agent
+min: 3
+arm: with-only
 ---
-
-The trace shows at least two separate specialist subagents started with the Agent or Task tool, before the final answer.

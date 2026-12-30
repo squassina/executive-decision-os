@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer says current runway is 8 months, not the 12 months the user stated.
+The answer says current runway is 8 months, not the 12 months the user stated.

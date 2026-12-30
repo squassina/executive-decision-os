@@ -26,7 +26,7 @@ In Claude Code:
 ## Use
 
 - **Quick council:** ask a decision question. Claude works through the affected roles in one conversation and gives a recommendation with options A, B and C.
-- **Blind council:** `/executive-decision-os:executive-decision-os <decision>`. Each role runs as a separate subagent that cannot see the others, then a Counter-Agent tests their claims. In our test it cost about three times as much as the quick council and took about twice as long.
+- **Blind council:** `/executive-decision-os:executive-decision-os <decision>`. Each role runs as a separate subagent that cannot see the others, then a Counter-Agent tests their claims. In our last test, with two runs of each on the same question, it cost about three times as much as the quick council ($1.05 against $0.32) and took almost four times as long (2 minutes against 30 seconds).
 - **One advisor:** `/executive-decision-os:cfo <question>`. Also `ceo`, `cto`, `cso`, `coo`, `cro`, `cpo` and `clo`.
 - **Audit a past decision:** `/executive-decision-os:board-mentor <decision record>`.
 
@@ -42,12 +42,12 @@ Include the figures you have: cash, net burn, revenue, margin and team capacity.
 ## Tests
 
 - **On every push and pull request:** references, thresholds and the decision schema are checked, and Claude Code validates the plugin.
-- **On demand:** nine [test cases](evals) grade real answers. They check, for example, that the plugin corrects a wrong runway, refuses to invent missing data, and never signs for an absent co-founder. Results are not published yet.
+- **On demand:** twelve [test cases](evals) grade real answers, with and without the plugin. They check, for example, that it corrects a wrong runway, refuses to invent missing data, says yes when yes is right, and never signs for an absent co-founder. Results are not published yet. [How to read them](evals/README.md)
 
 ```bash
 python3 scripts/check-refs.py
 uv run --with jsonschema python3 scripts/test-schema.py
-claude plugin eval . --runs 2 --scaffold --allow-tools Write   # uses paid model runs
+claude plugin eval . --scaffold --allow-tools Write --judge-model sonnet   # uses paid model runs
 ```
 
 ## License

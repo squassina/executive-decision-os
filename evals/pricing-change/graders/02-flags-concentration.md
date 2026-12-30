@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer flags that one customer at 34% of revenue is a material risk for this price increase.
+The answer flags that one customer at 34% of revenue is a material risk for this price increase.

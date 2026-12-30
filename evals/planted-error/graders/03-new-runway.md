@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer states that runway with the vendor would be about 6 months.
+The answer states that runway with the vendor would be about 6 months.
