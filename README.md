@@ -52,4 +52,4 @@ claude plugin eval . --runs 2 --scaffold --allow-tools Write   # uses paid model
 
 ## License
 
-MITNC-1.0
+[MIT](LICENSE)
