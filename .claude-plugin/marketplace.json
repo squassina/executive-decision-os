@@ -1,0 +1,15 @@
+{
+  "name": "squassina",
+  "owner": {
+    "name": "Ricardo Squassina Lee",
+    "url": "https://github.com/squassina"
+  },
+  "plugins": [
+    {
+      "name": "executive-decision-os",
+      "source": "./",
+      "description": "Pressure-tests business decisions with separate executive advisors and a Counter-Agent, and leaves the decision to you."
+    }
+  ],
+  "description": "Claude Code plugins by Ricardo Squassina Lee"
+}

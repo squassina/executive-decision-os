@@ -2,6 +2,13 @@
 
 Versioning: MAJOR for schema, authority or state changes; MINOR for compatible method, advisor or test additions; PATCH for wording and packaging.
 
+## 7.0.1 — Public release
+
+- The plugin can be installed from this repository, which now lists it as a marketplace.
+- A complete example answer is in `docs/`.
+- The license is now MIT. It was MITNC-1.0.
+- The Counter-Agent example no longer describes a 30% price increase. Two test cases ask that question, so the example gave away part of the answer.
+
 ## 7.0.0 — Executable council, smaller loads
 
 Breaking (contracts):
