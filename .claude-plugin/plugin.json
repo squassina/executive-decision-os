@@ -1,6 +1,6 @@
 {
   "name": "executive-decision-os",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "description": "Executive decision support for founders and C-level leaders. Full council via /executive-decision-os:executive-decision-os; single advisors via /executive-decision-os:ceo, :cto, :cso, :cfo, :coo, :cro, :cpo, :clo and :board-mentor.",
   "license": "LicenseRef-MITNC-1.0"
 }

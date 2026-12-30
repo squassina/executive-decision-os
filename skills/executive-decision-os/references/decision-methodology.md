@@ -55,8 +55,8 @@ Example:
 
 | Claim | Proposer | Verdict | Basis | Residual uncertainty |
 |---|---|---|---|---|
-| Raise base price by 30% now | CRO, CSO | DISAGREE | Assumes measured case studies exist; evidence set contains none | High — conversion impact untested |
-| Churn will stay flat after the change | CRO | INSUFFICIENT_EVIDENCE | No churn data by segment | High — obtain 12-month churn by segment |
+| Move all support to a chatbot now | CTO, COO | DISAGREE | Assumes measured case studies exist; evidence set contains none | High — customer impact untested |
+| Resolution time will hold after the change | COO | INSUFFICIENT_EVIDENCE | No ticket data by type | High — obtain 12-month ticket history by type |
 | Cap fixed burn at current level | CFO, COO | AGREE | Supported by runway sensitivity | Low; falsification test required |
 
 ## 5. Inter-agent arbitration

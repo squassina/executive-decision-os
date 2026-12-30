@@ -1,6 +1,27 @@
 # Executive Decision OS
 
-A Claude Code plugin that helps founders and executives work through material decisions: hiring, pricing, contracts, equity, investment, vendors and priorities. It challenges the plan, compares options and leaves the decision to you.
+[![check](https://github.com/squassina/executive-decision-os/actions/workflows/check.yml/badge.svg)](https://github.com/squassina/executive-decision-os/actions/workflows/check.yml)
+
+**Ask one AI about a decision and it often agrees with you. This makes it argue first, then leaves the decision to you.**
+
+A Claude Code plugin for founders and executives facing a commitment: hiring, pricing, contracts, equity, investment, vendors and priorities. It checks your numbers, asks the affected executive roles, tests their claims with a Counter-Agent, and compares your plan with a smaller step.
+
+## Example
+
+> We have $400k in the bank and net burn is $50k a month, so we've got 12 months of runway. Should we sign a 12-month contract for a $15k/month data vendor? No early exit.
+
+> **Do not sign. Offer a two-month paid pilot for $30k instead.** Your runway is 8 months, not 12. With this contract it falls to about 6, so the contract would outlast your cash.
+
+[Read the full answer](docs/example-decision.md): advisors, disagreements, options and stop rules. The company is fictional.
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin marketplace add squassina/executive-decision-os
+/plugin install executive-decision-os@squassina
+```
 
 ## Use
 
@@ -16,10 +37,18 @@ Include the figures you have: cash, net burn, revenue, margin and team capacity.
 - It gives analysis, not legal, tax or financial advice.
 - It does not approve or execute anything, and it includes no enforcement backend. `references/backend/` in the main skill is a specification for building one.
 - Its roles run on one model, so their agreement is not independent confirmation.
+- The numeric limits, such as 85% team utilization, are starting points to adjust, not benchmarks.
 
-## Develop
+## Tests
 
-CI checks (`scripts/check-refs.py`, `scripts/test-schema.py`, `claude plugin validate .`) run on push and PR — see [`.github/workflows/check.yml`](.github/workflows/check.yml). `claude plugin eval . --runs 2 --scaffold --allow-tools Write` runs evals on demand (billed model runs).
+- **On every push and pull request:** references, thresholds and the decision schema are checked, and Claude Code validates the plugin.
+- **On demand:** nine [test cases](evals) grade real answers. They check, for example, that the plugin corrects a wrong runway, refuses to invent missing data, and never signs for an absent co-founder. Results are not published yet.
+
+```bash
+python3 scripts/check-refs.py
+uv run --with jsonschema python3 scripts/test-schema.py
+claude plugin eval . --runs 2 --scaffold --allow-tools Write   # uses paid model runs
+```
 
 ## License
 

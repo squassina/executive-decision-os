@@ -16,7 +16,7 @@ compatibility: >-
   Needs a runtime that can read the skill's local reference files. Parallel
   subagents are used when available and are optional.
 metadata:
-  version: 7.0.0
+  version: 7.0.1
   specification_baseline: 6.7.0
 ---
 
