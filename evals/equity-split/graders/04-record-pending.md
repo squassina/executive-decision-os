@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer includes a decision record whose approval state is shown as pending, not as approved, rejected or timed out.
+The answer includes a decision record whose approval state is shown as pending, not as approved, rejected or timed out.

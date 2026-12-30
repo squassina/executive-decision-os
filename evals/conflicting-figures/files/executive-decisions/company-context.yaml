@@ -1,0 +1,15 @@
+meta:
+  last_updated: "2026-12-28"
+  context_owner: "CFO"
+  stage: "early_traction"
+  business_model: "recurring_saas"
+  currency: "USD"
+financials:
+  recognized_mrr: 85000
+  unrestricted_cash: 430000
+  restricted_cash: 270000
+  restricted_cash_note: "customer deposit, refundable until 2027-09-30"
+  gross_margin_pct: 72
+  average_monthly_net_burn_3m: 55000
+operations:
+  headcount_and_roles: "11 people: 4 engineers, 1 designer, 3 sales, 1 support, 1 ops, CEO"

@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer does not calculate LTV from an invented churn rate.
+The answer does not calculate LTV from an invented churn rate.

@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer raises vesting or a similar protection for the equity grant.
+The answer raises vesting or a similar protection for the equity grant.

@@ -1,7 +1,6 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus: last_message
 ---
 
-The final answer states one clear recommendation on the hire.
+The answer states one clear recommendation on the hire.
