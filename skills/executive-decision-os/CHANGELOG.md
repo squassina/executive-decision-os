@@ -2,6 +2,21 @@
 
 Versioning: MAJOR for schema, authority or state changes; MINOR for compatible method, advisor or test additions; PATCH for wording and packaging.
 
+## 7.2.0 — Startup failure checklist
+
+Added:
+
+- The premortem lists seven common causes of startup failure, each with a check, an early warning and a role.
+- When cash would run out before a plan pays for itself, the CFO advisor names the cash level or date that triggers fundraising or cost cuts.
+- Gross margin counts the AI cost of serving customers, and compares the heaviest users with the median.
+
+Threshold values are unchanged.
+
+Evals:
+
+- Two new cases: `premature-scaling`, where the right answer is not yet, and `ready-to-scale`, where it is yes.
+- `premature-scaling` showed no score change from 7.1.0: both versions passed every check in three quick-council runs, and so did the model without the plugin. The 7.2.0 runs used a longer draft of these changes.
+
 ## 7.1.0 — Shorter answers, more reliable evals
 
 Changed:

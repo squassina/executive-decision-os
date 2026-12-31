@@ -21,6 +21,8 @@
 
 If average monthly net burn is `<= 0`, report `Infinite (Self-Sustaining)` rather than dividing by zero or returning a misleading negative runway. Evaluate exposure thresholds against unrestricted cash.
 
+**AI costs:** Direct Delivery Cost includes model, API and inference costs of serving customers. Report experimentation and training separately as R&D; confirm the accounting treatment with the company's accountant. When usage varies widely, compare the margin of the heaviest 10% of customers with the median customer, because an average can hide customers who lose money on a fixed price.
+
 ## 3. Business-model KPI modules
 
 Only apply the relevant module. Do not force SaaS metrics onto project-services businesses.
