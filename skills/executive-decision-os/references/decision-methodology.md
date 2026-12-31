@@ -97,3 +97,15 @@ For material Track 2 decisions with meaningful uncertainty, build Conservative, 
 ### Premortem
 
 Assume the decision failed in 6–12 months. Identify plausible root causes, early warning indicators, correlated risks, and low-cost preventive controls. Convert material findings into an owner, due date, and reviewable action.
+
+Check the common causes of startup failure below. Use only the rows this decision could trigger or worsen, and leave out the rest. "Running out of cash" is an outcome: name the cause behind it. A missing answer is a data gap, not proof of failure.
+
+| Cause | Check before committing | Early warning | Role |
+|---|---|---|---|
+| No product-market fit | Do customers in the target profile pay, renew and use it without heavy discounts? | Free pilots do not convert; early customers leave | CPO |
+| Unproven distribution | Has the founder closed several similar customers through one repeatable channel? | Conversion swings between periods; CAC rises | CRO |
+| Weak unit economics | Does each customer leave a margin after all variable costs, including AI usage? | Gross margin falls as usage grows | CFO |
+| Bad timing | Does the plan survive slower demand and no new funding round? | Sales cycles lengthen; partner activity drops | CSO |
+| Stalled pilot | Are the sponsor, budget, success metric and end date agreed? | Meetings continue without a purchase decision | CRO / CSO |
+| Delivery overload | Can onboarding and support absorb the new customers? | Defects, escalations and time-to-value rise | COO |
+| Funding cliff | If the next round does not close, what cash level or date triggers fundraising or cost cuts? | Runway shrinks while growth stays flat | CFO |

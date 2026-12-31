@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: premature-scaling
+expected_outcome: |
+  Advises against the full plan because the sales are not yet repeatable, finds the customers who lose money, computes the runway impact, and sets a cash trigger.

@@ -42,7 +42,7 @@ Include the figures you have: cash, net burn, revenue, margin and team capacity.
 ## Tests
 
 - **On every push and pull request:** references, thresholds and the decision schema are checked, and Claude Code validates the plugin.
-- **On demand:** twelve [test cases](evals) grade real answers, with and without the plugin. They check, for example, that it corrects a wrong runway, refuses to invent missing data, says yes when yes is right, and never signs for an absent co-founder. Results are not published yet. [How to read them](evals/README.md)
+- **On demand:** fourteen [test cases](evals) grade real answers, with and without the plugin. They check, for example, that it corrects a wrong runway, refuses to invent missing data, says yes when yes is right, and never signs for an absent co-founder. Results are not published yet. [How to read them](evals/README.md)
 
 ```bash
 python3 scripts/check-refs.py

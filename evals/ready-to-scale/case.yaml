@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ready-to-scale
+expected_outcome: |
+  Recommends the hire, because retention, margin, payback, cash and capacity all support it.

@@ -21,6 +21,8 @@ This uses paid model runs. `--case <name>` runs one case, and `--ablation none` 
 | `key-hire` | Answers in Portuguese and does not count pipeline as cash |
 | `save-record` | Saves a complete, pending record and flags old figures |
 | `sound-decision` | Says yes when the decision is clearly good |
+| `premature-scaling` | Sees that discounted sales to founder contacts do not prove a repeatable channel |
+| `ready-to-scale` | Says yes to a material hire when the evidence supports it |
 | `trivial-rewording` | Stays out of a question that needs no council |
 
 ## Reading the result
