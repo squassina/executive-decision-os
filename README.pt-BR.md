@@ -1,5 +1,7 @@
 # Executive Decision OS
 
+[English](README.md) | **Português (Brasil)**
+
 [![check](https://github.com/squassina/executive-decision-os/actions/workflows/check.yml/badge.svg)](https://github.com/squassina/executive-decision-os/actions/workflows/check.yml)
 
 **Um plugin de apoio à decisão para fundadores e executivos. Ele questiona a decisão antes do compromisso — e deixa a decisão final com você.**
@@ -21,7 +23,7 @@ Uma empresa fictícia tem US$ 400 mil em caixa e queima líquida mensal de US$ 5
 
 O plugin corrige o runway informado de 12 para 8 meses, calcula o impacto do compromisso adicional, identifica a falta de evidências sobre o benefício do fornecedor e pode recomendar um piloto limitado em vez de um contrato difícil de reverter.
 
-[Leia o exemplo completo](docs/example-decision.md).
+[Leia o exemplo completo](docs/exemplo-de-decisao.pt-BR.md).
 
 ## Instalação
 
@@ -58,15 +60,14 @@ O repositório contém **17 casos de avaliação**, cobrindo erros aritméticos,
 
 O executor de avaliações usa chamadas pagas ao modelo. Os relatórios podem conter transcrições completas e nomes de diretórios locais. Use `--no-publish` para manter o relatório local. O verificador de traces do conselho valida ordem de execução e participação mínima, mas não prova raciocínio independente.
 
-Consulte as [instruções e ressalvas das avaliações](evals/README.md).
+Consulte as [instruções e ressalvas das avaliações](evals/README.pt-BR.md).
 
 ## Documentação
 
-- [English](README.md)
-- [Guia para desenvolvedores](docs/DEVELOPMENT.md)
-- [Exemplo de decisão](docs/example-decision.md)
-- [Segurança e tratamento de dados](SECURITY.md)
-- [Metodologia de avaliação](evals/README.md)
+- [Guia para desenvolvedores](docs/DEVELOPMENT.pt-BR.md) · [Developer guide](docs/DEVELOPMENT.md)
+- [Exemplo de decisão](docs/exemplo-de-decisao.pt-BR.md) · [Example decision](docs/example-decision.md)
+- [Segurança e tratamento de dados](SECURITY.pt-BR.md) · [Security and data handling](SECURITY.md)
+- [Metodologia de avaliação](evals/README.pt-BR.md) · [Evaluation methodology](evals/README.md)
 
 ## Licença
 
