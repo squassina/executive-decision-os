@@ -1,5 +1,7 @@
 # Executive Decision OS
 
+[English](README.md) | [Português (Brasil)](README.pt-BR.md)
+
 [![check](https://github.com/squassina/executive-decision-os/actions/workflows/check.yml/badge.svg)](https://github.com/squassina/executive-decision-os/actions/workflows/check.yml)
 
 **A decision-support plugin for founders and executives. It challenges the case before you commit — and leaves the decision to you.**
@@ -62,11 +64,10 @@ See [evaluation instructions and caveats](evals/README.md).
 
 ## Documentation
 
-- [Português (Brasil)](README.pt-BR.md)
-- [Developer guide](docs/DEVELOPMENT.md)
-- [Example decision](docs/example-decision.md)
-- [Security and data handling](SECURITY.md)
-- [Evaluation methodology](evals/README.md)
+- [Developer guide](docs/DEVELOPMENT.md) · [Guia para desenvolvedores](docs/DEVELOPMENT.pt-BR.md)
+- [Example decision](docs/example-decision.md) · [Exemplo de decisão](docs/exemplo-de-decisao.pt-BR.md)
+- [Security and data handling](SECURITY.md) · [Segurança e tratamento de dados](SECURITY.pt-BR.md)
+- [Evaluation methodology](evals/README.md) · [Metodologia de avaliação](evals/README.pt-BR.md)
 
 ## License
 
