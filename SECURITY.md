@@ -1,5 +1,7 @@
 # Security
 
+[English](SECURITY.md) | [Português (Brasil)](SECURITY.pt-BR.md)
+
 ## Report a problem
 
 Use [private vulnerability reporting](https://github.com/squassina/executive-decision-os/security/advisories/new). Do not open a public issue. Only the latest version gets fixes.
