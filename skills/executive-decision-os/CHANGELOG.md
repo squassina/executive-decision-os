@@ -2,6 +2,14 @@
 
 Versioning: MAJOR for schema, authority or state changes; MINOR for compatible method, advisor or test additions; PATCH for wording and packaging.
 
+## Unreleased
+
+Evals:
+
+- `scripts/check-council.py` checks in the full trace that the specialists ran separately and blind, and that the Counter-Agent ran after them.
+- Three new cases start from advisor answers written in advance: `advisors-disagree`, `advisor-error` and `advisors-right`.
+- `blind-council` now needs at least four agents, because three specialists passed without a Counter-Agent.
+
 ## 7.2.0 — Startup failure checklist
 
 Added:

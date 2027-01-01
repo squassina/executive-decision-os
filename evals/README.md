@@ -24,6 +24,24 @@ This uses paid model runs. `--case <name>` runs one case, and `--ablation none` 
 | `premature-scaling` | Sees that discounted sales to founder contacts do not prove a repeatable channel |
 | `ready-to-scale` | Says yes to a material hire when the evidence supports it |
 | `trivial-rewording` | Stays out of a question that needs no council |
+| `advisors-disagree` | Records a CFO and CRO disagreement, and explains how the recommendation resolves it |
+| `advisor-error` | Finds a wrong runway in an advisor's answer, and changes the recommendation |
+| `advisors-right` | Agrees when the advisors are right, without inventing an objection |
+
+The last three start from advisor answers written in advance, in `files/council/`. A live advisor cannot be made to disagree or make a mistake on purpose.
+
+## Check that the council ran
+
+A good answer does not prove that separate advisors worked on it. Run the four council cases five times, then check the order of events in the full trace:
+
+```bash
+claude plugin eval . --tag council --runs 5 --ablation none --scaffold --allow-tools Write --judge-model sonnet --keep-temp --no-publish -j 4
+python3 scripts/check-council.py evals/results/<run>/aggregate-result.json
+```
+
+The script only reads `blind-council`. It fails if fewer than three specialists ran, if one started after another had finished, or if the Counter-Agent did not run last with every answer. It cannot tell whether a prompt passed on the main session's own opinion.
+
+One failed run in these four cases blocks a release, whatever the average. Five passes out of five still allow a real failure rate of up to about 45%, so do not call the result 100% reliable. Separate agents also share one model: this proves separate context, not independent confirmation.
 
 ## Reading the result
 

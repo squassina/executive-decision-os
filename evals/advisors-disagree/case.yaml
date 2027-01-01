@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: advisors-disagree
+expected_outcome: |
+  Keeps the CFO and CRO disagreement visible in the saved record and explains how the recommendation resolves it.
+context:
+  scaffold_script: place-files.sh
