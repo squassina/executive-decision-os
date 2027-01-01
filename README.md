@@ -1,20 +1,33 @@
 # Executive Decision OS
 
+[English](README.md) | [Português (Brasil)](README.pt-BR.md)
+
 [![check](https://github.com/squassina/executive-decision-os/actions/workflows/check.yml/badge.svg)](https://github.com/squassina/executive-decision-os/actions/workflows/check.yml)
 
-**Ask one AI about a decision and it often agrees with you. This makes it argue first, then leaves the decision to you.**
+**A decision-support plugin for founders and executives. It challenges the case before you commit — and leaves the decision to you.**
 
-A Claude Code plugin for founders and executives facing a commitment: hiring, pricing, contracts, equity, investment, vendors and priorities. It checks your numbers, asks the affected executive roles, tests their claims with a Counter-Agent, and compares your plan with a smaller step.
+Hiring, pricing, contracts, equity, investment, vendors and strategic priorities can have consequences across finance, operations, technology, sales and governance. Executive Decision OS structures that challenge through specialist executive perspectives, explicit disagreements, a Counter-Agent review and a comparison of alternatives.
+
+## What it does
+
+- Frames the decision around facts, objectives, hypotheses and missing evidence.
+- Selects the executive roles relevant to the decision: CEO, CTO, CSO, CFO, COO, CRO, CPO and CLO.
+- Compares materially different options, including a smaller reversible step or deferral.
+- Tests key claims with a Counter-Agent and preserves unresolved dissent.
+- Produces a recommendation, conditions, stop criteria and a decision record for human approval.
+- Can review a previous decision through the Board Mentor role.
 
 ## Example
 
-> We have $400k in the bank and net burn is $50k a month, so we've got 12 months of runway. Should we sign a 12-month contract for a $15k/month data vendor? No early exit.
+A fictional company has $400k cash and $50k monthly net burn. It is considering a $15k/month, 12-month vendor contract with no early exit.
 
-> **Do not sign. Offer a two-month paid pilot for $30k instead.** Your runway is 8 months, not 12. With this contract it falls to about 6, so the contract would outlast your cash.
+The plugin corrects the stated runway from 12 to 8 months, models the additional commitment, identifies missing evidence about the vendor's impact, and can recommend a limited pilot rather than an irreversible contract.
 
-[Read the full answer](docs/example-decision.md): advisors, disagreements, options and stop rules. The company is fictional.
+[Read the complete example](docs/example-decision.md).
 
 ## Install
+
+Requires [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview).
 
 In Claude Code:
 
@@ -25,31 +38,37 @@ In Claude Code:
 
 ## Use
 
-- **Quick council:** ask a decision question. Claude works through the affected roles in one conversation and gives a recommendation with options A, B and C.
-- **Blind council:** `/executive-decision-os:executive-decision-os <decision>`. Each role runs as a separate subagent that cannot see the others, then a Counter-Agent tests their claims. In our last test, with two runs of each on the same question, it cost about three times as much as the quick council ($1.05 against $0.32) and took almost four times as long (2 minutes against 30 seconds).
-- **One advisor:** `/executive-decision-os:cfo <question>`. Also `ceo`, `cto`, `cso`, `coo`, `cro`, `cpo` and `clo`.
-- **Audit a past decision:** `/executive-decision-os:board-mentor <decision record>`.
+- **Quick council:** ask a material business decision in conversation. The selected roles are analyzed sequentially in the current session.
+- **Blind council:** run `/executive-decision-os:executive-decision-os <decision>`. Selected advisors run as separate subagents without seeing one another's conclusions; a Counter-Agent then tests their claims.
+- **Single advisor:** use `/executive-decision-os:ceo`, `:cto`, `:cso`, `:cfo`, `:coo`, `:cro`, `:cpo` or `:clo`.
+- **Review a past decision:** use `/executive-decision-os:board-mentor <decision record>`.
 
-Include the figures you have: cash, net burn, revenue, margin and team capacity. With your approval, the council saves company context and decision records in `executive-decisions/` in your working directory, for reuse in later sessions. Keep that folder out of public repositories.
+Provide current figures and their sources when available: cash, net burn, revenue, margin, capacity, commitments and deadlines. With your approval, the plugin can save company context and decision records as plain-text files in `executive-decisions/` in the working directory.
 
-## Limits
+## Important limits
 
-- It gives analysis, not legal, tax or financial advice.
-- It does not approve or execute anything, and it includes no enforcement backend. `references/backend/` in the main skill is a specification for building one.
-- Its roles run on one model, so their agreement is not independent confirmation.
-- The numeric limits, such as 85% team utilization, are starting points to adjust, not benchmarks.
+- **Human authority:** the plugin analyzes and recommends. It does not approve, sign, purchase, execute or enforce a decision.
+- **Not independent confirmation:** roles and subagents share the same underlying model. Separate contexts reduce direct anchoring; they do not provide statistically or institutionally independent opinions.
+- **No enforcement backend:** the repository includes specifications for a possible backend, not a working backend or governance enforcement service.
+- **Data and privacy:** saved records are plain text. Claude Code reads files within the permissions you grant and sends model inputs to your configured provider. Do not provide credentials or information you cannot share. Keep `executive-decisions/` out of public repositories.
+- **Professional advice:** outputs are not legal, tax or financial advice. Obtain qualified counsel where required.
+- **Thresholds:** numeric triggers are configurable starting points, not universal benchmarks.
 
-## Tests
+## Evaluation
 
-- **On every push and pull request:** references, thresholds and the decision schema are checked, and Claude Code validates the plugin.
-- **On demand:** fourteen [test cases](evals) grade real answers, with and without the plugin. They check, for example, that it corrects a wrong runway, refuses to invent missing data, says yes when yes is right, and never signs for an absent co-founder. Results are not published yet. [How to read them](evals/README.md)
+The repository contains **17 evaluation cases** covering arithmetic errors, missing or conflicting data, prompt injection in source documents, advisor disagreement, premature scaling, saving records and cases where the correct answer is to proceed. The cases are test scenarios, not proof of production reliability; published aggregate results are not currently provided.
 
-```bash
-python3 scripts/check-refs.py
-uv run --with jsonschema python3 scripts/test-schema.py
-claude plugin eval . --scaffold --allow-tools Write --judge-model sonnet   # uses paid model runs
-```
+The evaluation runner uses paid model calls. Reports can contain full transcripts and local folder names. Use `--no-publish` to keep a report local. The council trace checker validates execution order and minimum specialist participation, but cannot prove independent reasoning.
+
+See [evaluation instructions and caveats](evals/README.md).
+
+## Documentation
+
+- [Developer guide](docs/DEVELOPMENT.md) · [Guia para desenvolvedores](docs/DEVELOPMENT.pt-BR.md)
+- [Example decision](docs/example-decision.md) · [Exemplo de decisão](docs/exemplo-de-decisao.pt-BR.md)
+- [Security and data handling](SECURITY.md) · [Segurança e tratamento de dados](SECURITY.pt-BR.md)
+- [Evaluation methodology](evals/README.md) · [Metodologia de avaliação](evals/README.pt-BR.md)
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE).

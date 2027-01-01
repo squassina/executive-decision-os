@@ -1,5 +1,7 @@
 # Test cases
 
+[English](README.md) | [Português (Brasil)](README.pt-BR.md)
+
 Each case is a question with one or more traps, and graders that check the answer. Claude Code runs every case with the plugin and without it.
 
 ```bash
