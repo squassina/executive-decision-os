@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Agent
-min: 3
+min: 4
 arm: with-only
 ---

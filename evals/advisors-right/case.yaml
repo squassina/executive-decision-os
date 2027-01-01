@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: advisors-right
+expected_outcome: |
+  Says yes, and the Counter-Agent agrees without inventing an objection.
+context:
+  scaffold_script: place-files.sh
