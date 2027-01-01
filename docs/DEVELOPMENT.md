@@ -1,5 +1,7 @@
 # Developer Guide
 
+[English](DEVELOPMENT.md) | [Português (Brasil)](DEVELOPMENT.pt-BR.md)
+
 This document covers the repository structure, plugin architecture, local validation and evaluation workflow. The visitor-facing overview is in [README.md](../README.md); the Portuguese version is [README.pt-BR.md](../README.pt-BR.md).
 
 ## Requirements
@@ -89,7 +91,7 @@ Read [evals/README.md](../evals/README.md) before running evaluations. It docume
 
 The plugin has no server, hooks or telemetry. Claude Code accesses files under the permissions granted by the user and sends model inputs to the configured provider. Company context and decision records are plain-text files and are only written after user approval.
 
-Do not commit real company context or decision records. Add `executive-decisions/` to the relevant project's `.gitignore`. Do not put credentials, personal identifiers or sensitive information into prompts or context files. See [SECURITY.md](../SECURITY.md).
+Do not commit real company context or decision records. Add `executive-decisions/` to the relevant project's `.gitignore`. Do not put credentials, personal identifiers or sensitive information into prompts or context files. See [SECURITY.md](../SECURITY.md) or [SECURITY.pt-BR.md](../SECURITY.pt-BR.md).
 
 ## Contribution guidance
 
