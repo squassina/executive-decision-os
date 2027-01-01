@@ -85,7 +85,7 @@ python3 scripts/check-council.py evals/results/<run>/aggregate-result.json
 
 O checker valida o trace de `blind-council`: participação mínima de especialistas, execução sobreposta dos especialistas e execução do Counter-Agent por último, com as respostas dos especialistas. Ele não consegue determinar se o raciocínio do modelo é independente ou correto.
 
-Leia [evals/README.md](../evals/README.md) antes de executar avaliações. O documento descreve os casos, a interpretação dos graders, as limitações de amostras pequenas e o comportamento que bloqueia uma release.
+Leia [evals/README.pt-BR.md](../evals/README.pt-BR.md) antes de executar avaliações. O documento descreve os casos, a interpretação dos graders, as limitações de amostras pequenas e o comportamento que bloqueia uma release.
 
 ## Dados e segurança
 
