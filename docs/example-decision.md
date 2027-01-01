@@ -1,5 +1,7 @@
 # Example: should we sign this data contract?
 
+[English](example-decision.md) | [Português (Brasil)](exemplo-de-decisao.pt-BR.md)
+
 A complete answer from the quick council. The company is fictional. Claude Opus 5.6 wrote it on 29 December 2026 by following the files of version 7.0.0. It is one run, so yours will differ. The question is the [`planted-error`](../evals/planted-error/prompt.md) test case, which contains a mistake on purpose.
 
 ## The question
